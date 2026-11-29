@@ -13,11 +13,11 @@
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib/main/Mod.manifest",
 		"major": 1,
 		"minor": 18,
-		"bugfix": 9,
+		"bugfix": 10,
 		"github_url": "https://github.com/rwqfsfasxc100/HevLib",
 		"file_name": "HevLib.zip",
-		"sha256": "a7acb1f087d7f8ec9a7478c4153674ce36c27ae066d6ad617884eff21b26f040",
-		"size": 7415462
+		"sha256": "40dfaf4a1dbbbdeb256a7e4257202c78ad6b33174e030c395fff228c93646b81",
+		"size": 7415437
 	},
 	"wt.ShipTransponder": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/ShipTransponder/refs/heads/main/Mod.manifest",
@@ -63,11 +63,11 @@
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/VelocityPlus/main/Mod.manifest",
 		"major": 1,
 		"minor": 8,
-		"bugfix": 4,
+		"bugfix": 5,
 		"github_url": "https://github.com/rwqfsfasxc100/VelocityPlus",
 		"file_name": "VelocityPlus.zip",
-		"sha256": "6d8b1f4a81513fbb436253b80ba45fe47c39127f5018f67da3cd0b0fb48ab5ef",
-		"size": 249423
+		"sha256": "0e67b6a6426390019eb364920685a18a1ec078fe641aba7a3ce3ec0ad30de613",
+		"size": 249850
 	},
 	"wt.RGBLasers": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/RGB-Lasers/refs/heads/main/Mod.manifest",
