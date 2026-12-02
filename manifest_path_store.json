@@ -2,12 +2,12 @@
 	"hev.IndustriesOfEnceladus": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/Industries-Of-Enceladus-Rewrite/main/Mod.manifest",
 		"major": 2,
-		"minor": 10,
-		"bugfix": 14,
+		"minor": 11,
+		"bugfix": 0,
 		"github_url": "https://github.com/rwqfsfasxc100/Industries-Of-Enceladus-Rewrite",
 		"file_name": "IndustriesOfEnceladusRewrite.zip",
-		"sha256": "b1d449e3af9f9cae6af88a304f46e1b9f3701227b892aee711ff7c13bffea216",
-		"size": 13840203
+		"sha256": "47f171ecb871a7fe0217f8c39ada1304d3272215b6d25189a32bd8e259a238cd",
+		"size": 13844191
 	},
 	"hev.LIBRARY": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib/main/Mod.manifest",
