@@ -242,8 +242,8 @@
 	"wt.DVHudHueMod": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/DVHudHueMod/main/Mod.manifest",
 		"github_url": "https://github.com/1-WT-1/DVHudHueMod",
-		"major": 1,
-		"minor": 2,
+		"major": 2,
+		"minor": 0,
 		"bugfix": 0,
 		"file_name": "DVHudHueMod.zip",
 		"sha256": "cf34e10054fe99e9c6945da5d985d4f7c34294f56913274014b2a7f9fbc88e5d",
