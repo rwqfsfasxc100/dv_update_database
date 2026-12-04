@@ -242,12 +242,12 @@
 	"wt.DVHudHueMod": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/DVHudHueMod/main/Mod.manifest",
 		"github_url": "https://github.com/1-WT-1/DVHudHueMod",
-		"major": 1,
-		"minor": 2,
+		"major": 2,
+		"minor": 0,
 		"bugfix": 0,
 		"file_name": "DVHudHueMod.zip",
-		"sha256": "cf34e10054fe99e9c6945da5d985d4f7c34294f56913274014b2a7f9fbc88e5d",
-		"size": 18033
+		"sha256": "c09cdda9a8dfe45fd6dae79e787ef3d3665537dc41d9e77c0d282ad9263aa9ff",
+		"size": 149172
 	},
 	"hev.DifficultyTweaker": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/DifficultyTweaker/refs/heads/main/Mod.manifest",
