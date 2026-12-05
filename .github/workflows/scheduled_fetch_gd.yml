@@ -8,7 +8,7 @@ on:
   #  workflows: ['add_mod_entry']
   #  types: [completed]
   repository_dispatch:
-    types: [fetch_data]
+    types: [fetch_data_gd]
 
 jobs:
   run-script:
