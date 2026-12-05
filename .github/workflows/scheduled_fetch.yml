@@ -1,14 +1,14 @@
 name: scheduled_fetch
 
 on:
-  schedule:
-    - cron: '20 4 * * *'
+  #schedule:
+  #  - cron: '20 4 * * *'
   workflow_dispatch:
   workflow_run:
-    workflows: ['add_mod_entry']
-    types: [completed]
-  repository_dispatch:
-    types: [fetch_data]
+  #  workflows: ['add_mod_entry']
+  #  types: [completed]
+  #repository_dispatch:
+  #  types: [fetch_data]
 
 jobs:
   build:
