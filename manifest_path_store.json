@@ -8,7 +8,9 @@
 		"file_name": "IndustriesOfEnceladusRewrite.zip",
 		"sha256": "224f1694f35517c37f3145776b0d35357422df752336ec6648a43731ad35ddfc",
 		"size": 13844232,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.IndustriesOfEnceladus/2.11.3/IndustriesOfEnceladusRewrite.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.IndustriesOfEnceladus/2.11.3/IndustriesOfEnceladusRewrite.zip",
+		"name": "Industries of Enceladus Rewrite",
+		"display": "Industries of Enceladus Rewrite (hev.IndustriesOfEnceladus)"
 	},
 	"hev.LIBRARY": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib/main/Mod.manifest",
@@ -19,7 +21,9 @@
 		"file_name": "HevLib.zip",
 		"sha256": "d68ee8dc2ace90f91e4e485d515595591f5683ce0d8c9d6934e622aa2772bd88",
 		"size": 7417249,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.LIBRARY/1.18.13/HevLib.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.LIBRARY/1.18.13/HevLib.zip",
+		"name": "HevLib",
+		"display": "HevLib (hev.LIBRARY)"
 	},
 	"wt.ShipTransponder": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/ShipTransponder/refs/heads/main/Mod.manifest",
@@ -30,7 +34,9 @@
 		"file_name": "ShipTransponder.zip",
 		"sha256": "1cf50ea915e332f93570052332a1a531053252248b26fbe31e9e169db0c4c78c",
 		"size": 155514,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.ShipTransponder/0.4.3/ShipTransponder.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.ShipTransponder/0.4.3/ShipTransponder.zip",
+		"name": "Ship Transponder",
+		"display": "Ship Transponder (wt.ShipTransponder)"
 	},
 	"wt.MoveXenonSlider": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/MoveXenonSlider/main/Mod.manifest",
@@ -41,7 +47,9 @@
 		"file_name": "MoveXenonSlider.zip",
 		"sha256": "69e694088832f83a32c95212b2ec82f0ecf89de92bc9c7d94d12ac53352e1101",
 		"size": 6995,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.MoveXenonSlider/0.0.1/MoveXenonSlider.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.MoveXenonSlider/0.0.1/MoveXenonSlider.zip",
+		"name": "Move Xenon Slider",
+		"display": "Move Xenon Slider (wt.MoveXenonSlider)"
 	},
 	"hev.ModMenu2": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/ModMenu2/main/Mod.manifest",
@@ -52,7 +60,9 @@
 		"file_name": "ModMenu2.zip",
 		"sha256": "4927d2d858f008d3c3dfe5080c1f9d3be1bd98db7fd2a891a7711414567c1c4c",
 		"size": 11245,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.ModMenu2/1.2.2/ModMenu2.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.ModMenu2/1.2.2/ModMenu2.zip",
+		"name": "Mod Menu 2",
+		"display": "Mod Menu 2 (hev.ModMenu2)"
 	},
 	"jcaleb.AftermarketHuds": {
 		"manifest_url": "https://raw.githubusercontent.com/JCalebBR/AftermarketHuds/refs/heads/main/Mod.manifest",
@@ -63,7 +73,9 @@
 		"file_name": "AftermarketHuds.zip",
 		"sha256": "833b4d55ab08561942fe4b38e4e30462646341b4275709cc801c4b7fbafa38cb",
 		"size": 4162934,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/jcaleb.AftermarketHuds/0.2.1/AftermarketHuds.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/jcaleb.AftermarketHuds/0.2.1/AftermarketHuds.zip",
+		"name": "Ganymede Runners' Aftermarket Huds",
+		"display": "Ganymede Runners' Aftermarket Huds (jcaleb.AftermarketHuds)"
 	},
 	"hev.VelocityPlus": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/VelocityPlus/main/Mod.manifest",
@@ -74,7 +86,9 @@
 		"file_name": "VelocityPlus.zip",
 		"sha256": "0e67b6a6426390019eb364920685a18a1ec078fe641aba7a3ce3ec0ad30de613",
 		"size": 249850,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.VelocityPlus/1.8.5/VelocityPlus.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.VelocityPlus/1.8.5/VelocityPlus.zip",
+		"name": "Velocity Plus",
+		"display": "Velocity Plus (hev.VelocityPlus)"
 	},
 	"wt.RGBLasers": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/RGB-Lasers/refs/heads/main/Mod.manifest",
@@ -85,7 +99,9 @@
 		"file_name": "RGB-Lasers.zip",
 		"sha256": "9f868b4761ff7dce404f2cab86cb4a571ed5346469a11aac2536813fab2aa2f3",
 		"size": 378729,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.RGBLasers/2.2.0/RGB-Lasers.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.RGBLasers/2.2.0/RGB-Lasers.zip",
+		"name": "RGB Lasers",
+		"display": "RGB Lasers (wt.RGBLasers)"
 	},
 	"wt.funnel_titan": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/FunnelTitan/main/Mod.manifest",
@@ -96,7 +112,9 @@
 		"file_name": "FunnelTitan.zip",
 		"sha256": "c9e19ca02206e7ce2b0274eefbe8b22b06c43a9e5453dcf9a1ddd8003288c4f2",
 		"size": 39292652,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.funnel_titan/0.2.0/FunnelTitan.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.funnel_titan/0.2.0/FunnelTitan.zip",
+		"name": "Funnel Titan",
+		"display": "Funnel Titan (wt.funnel_titan)"
 	},
 	"hev.FullMineralNames": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/FullMineralNames/refs/heads/main/Mod.manifest",
@@ -107,7 +125,9 @@
 		"file_name": "FullMineralNames.zip",
 		"sha256": "833fa426901161b31801545531fab5369c73cf7fba66994fefb20ea1868568e9",
 		"size": 64000,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.FullMineralNames/1.2.1/FullMineralNames.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.FullMineralNames/1.2.1/FullMineralNames.zip",
+		"name": "Full Mineral Names",
+		"display": "Full Mineral Names (hev.FullMineralNames)"
 	},
 	"wt.MoarRadars": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/Moar-RADARs/refs/heads/main/Mod.manifest",
@@ -118,7 +138,9 @@
 		"file_name": "MoarRADARs.zip",
 		"sha256": "e80af1148023b363c48ba5c15a45100365659fde6d432fb1f008cd58ea3085a6",
 		"size": 16468,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.MoarRadars/2.1.1/MoarRADARs.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.MoarRadars/2.1.1/MoarRADARs.zip",
+		"name": "Moar RADARs!",
+		"display": "Moar RADARs! (wt.MoarRadars)"
 	},
 	"wt.SandevistanAdrenaline": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/SandevistanAdrenaline/main/Mod.manifest",
@@ -129,7 +151,9 @@
 		"file_name": "SandevistanAdrenaline.zip",
 		"sha256": "ff0d2516e8918ebe6bcbfc3defffef6a6c48a3d8c31c73f63bad1a0978865b6b",
 		"size": 7687,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.SandevistanAdrenaline/0.3.0/SandevistanAdrenaline.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.SandevistanAdrenaline/0.3.0/SandevistanAdrenaline.zip",
+		"name": "Sandevistan Adrenaline",
+		"display": "Sandevistan Adrenaline (wt.SandevistanAdrenaline)"
 	},
 	"hev.DerelictDelights": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/Abandoned-Technologies/1.0.0/Mod.manifest",
@@ -140,7 +164,9 @@
 		"file_name": "AbandonedTechnologies.zip",
 		"sha256": "16f236f69dbc4f9cdce2c3b01c024f908dcb97da91d7c75311cc7c462c4ffe00",
 		"size": 469948,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.DerelictDelights/3.2.1/AbandonedTechnologies.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.DerelictDelights/3.2.1/AbandonedTechnologies.zip",
+		"name": "Abandoned Technologies",
+		"display": "Abandoned Technologies (hev.DerelictDelights)"
 	},
 	"hev.MoreMinerals": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/Hevs-More-Minerals/main/Mod.manifest",
@@ -151,7 +177,9 @@
 		"file_name": "Hevs-More-Minerals.zip",
 		"sha256": "ab4d656245ffb4560541b6780198288ee7bac0a3c038fec94ee4eae614bec002",
 		"size": 90755,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.MoreMinerals/1.6.0/Hevs-More-Minerals.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.MoreMinerals/1.6.0/Hevs-More-Minerals.zip",
+		"name": "Hev's More Minerals",
+		"display": "Hev's More Minerals (hev.MoreMinerals)"
 	},
 	"wt.mimic_gun": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/MimicGun/main/Mod.manifest",
@@ -162,7 +190,9 @@
 		"file_name": "MimicGun.zip",
 		"sha256": "786815f4d7b7fd36f76a994e4fef137187dc9a7fb57ed536c97743b32d3866ce",
 		"size": 170402,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.mimic_gun/0.1.0/MimicGun.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.mimic_gun/0.1.0/MimicGun.zip",
+		"name": "Mimic Gun",
+		"display": "Mimic Gun (wt.mimic_gun)"
 	},
 	"hev.FoxyJumpscare": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/1-in-10-000-chance-for-withered-foxy-jumpscare-every-second/main/Mod.manifest",
@@ -173,7 +203,9 @@
 		"file_name": "1-in-10-000-chance-for-withered-foxy-jumpscare-every-second.zip",
 		"sha256": "692ee4631199ecc83d311b1358aa897a988cfe94356dd6babcfd75cd55bf974c",
 		"size": 7491106,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.FoxyJumpscare/1.0.4/1-in-10-000-chance-for-withered-foxy-jumpscare-every-second.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.FoxyJumpscare/1.0.4/1-in-10-000-chance-for-withered-foxy-jumpscare-every-second.zip",
+		"name": "1 in 10,000 Chance Withered Foxy Jumpscare Every Second",
+		"display": "1 in 10,000 Chance Withered Foxy Jumpscare Every Second (hev.FoxyJumpscare)"
 	},
 	"wt.toggle_drone": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/ToggleDrone/main/Mod.manifest",
@@ -184,7 +216,9 @@
 		"file_name": "ToggleDrone.zip",
 		"sha256": "bd33b94c84d8bedc6e4becec856ce76cfde5d49ed690659a6b72173ba750dcdc",
 		"size": 12596,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.toggle_drone/1.1.4/ToggleDrone.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.toggle_drone/1.1.4/ToggleDrone.zip",
+		"name": "Toggle Drone",
+		"display": "Toggle Drone (wt.toggle_drone)"
 	},
 	"wt.GravityTools": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/GravityTools/refs/heads/main/Mod.manifest",
@@ -195,7 +229,9 @@
 		"file_name": "GravityTools.zip",
 		"sha256": "8db9bb09f44868781099a5d1f6ec1505ee6c444b1eb4af065f151c2c228251cb",
 		"size": 169006,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.GravityTools/0.3.0/GravityTools.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.GravityTools/0.3.0/GravityTools.zip",
+		"name": "Gravity Tools",
+		"display": "Gravity Tools (wt.GravityTools)"
 	},
 	"wt.UwUify": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/UwUify/main/Mod.manifest",
@@ -206,7 +242,9 @@
 		"file_name": "UwUify.zip",
 		"sha256": "8cba79a20ed686de50dfdadc365ca1c530aadbca955f64e0f16097a89675fdaf",
 		"size": 118223,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.UwUify/0.4.0/UwUify.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.UwUify/0.4.0/UwUify.zip",
+		"name": "UwUify",
+		"display": "UwUify (wt.UwUify)"
 	},
 	"wt.EMPSynchro": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/EMPSynchro/refs/heads/main/Mod.manifest",
@@ -217,7 +255,9 @@
 		"file_name": "EMPSynchro.zip",
 		"sha256": "e7db78b391a7e9ece7e01bf181acb6c5f0cc4c1fdae9b2cc20e583b3deaf144a",
 		"size": 369500,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.EMPSynchro/0.2.0/EMPSynchro.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.EMPSynchro/0.2.0/EMPSynchro.zip",
+		"name": "EMPSynchro",
+		"display": "EMPSynchro (wt.EMPSynchro)"
 	},
 	"wt.EIME_M": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/EIME_M/refs/heads/main/Mod.manifest",
@@ -228,7 +268,9 @@
 		"file_name": "EIME_M.zip",
 		"sha256": "4d1e0c7f0cfa12ed527f60ab4a7690df253ef803109fd5f0e9efa0701bb4e275",
 		"size": 409585,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.EIME_M/0.5.0/EIME_M.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.EIME_M/0.5.0/EIME_M.zip",
+		"name": "EIME_M",
+		"display": "EIME_M (wt.EIME_M)"
 	},
 	"wt.TreasurePlanet-TorpedoBoat": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/TreasurePlanet-TorpedoBoat/refs/heads/main/Mod.manifest",
@@ -239,7 +281,9 @@
 		"file_name": "TreasurePlanet-TorpedoBoat.zip",
 		"sha256": "fbf667a4707f6ab23324f70773f09e892e5411c5f64ca8c6712107202f069c51",
 		"size": 20513014,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.TreasurePlanet-TorpedoBoat/0.3.0/TreasurePlanet-TorpedoBoat.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.TreasurePlanet-TorpedoBoat/0.3.0/TreasurePlanet-TorpedoBoat.zip",
+		"name": "Treasure Planet Torpedo Boat",
+		"display": "Treasure Planet Torpedo Boat (wt.TreasurePlanet-TorpedoBoat)"
 	},
 	"hev.LIBRARY.font_pack_1": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib-Language-Font-Pack-1/refs/heads/main/Mod.manifest",
@@ -250,7 +294,9 @@
 		"file_name": "HevLib.Language.Font.Pack.1.zip",
 		"sha256": "cca1455c7b105367621b9f9dded692056823b0a44b19e51cd34d16e99b749340",
 		"size": 23975472,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.LIBRARY.font_pack_1/1.1.1/HevLib.Language.Font.Pack.1.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.LIBRARY.font_pack_1/1.1.1/HevLib.Language.Font.Pack.1.zip",
+		"name": "HevLib Language Font Pack 1",
+		"display": "HevLib Language Font Pack 1 (hev.LIBRARY.font_pack_1)"
 	},
 	"hev.LIBRARY.discord_rpc": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib-Discord-RPC/refs/heads/main/mod.manifest",
@@ -261,7 +307,9 @@
 		"file_name": "HevLib.Discord.RPC.zip",
 		"sha256": "5e0bff519114a4bac6233e55a770c705069146bdb3f761c2f4920d2b5c0f7630",
 		"size": 7541587,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.LIBRARY.discord_rpc/1.0.1/HevLib.Discord.RPC.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.LIBRARY.discord_rpc/1.0.1/HevLib.Discord.RPC.zip",
+		"name": "HevLib Discord RPC",
+		"display": "HevLib Discord RPC (hev.LIBRARY.discord_rpc)"
 	},
 	"wt.DVHudHueMod": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/DVHudHueMod/main/Mod.manifest",
@@ -272,7 +320,9 @@
 		"file_name": "DVHudHueMod.zip",
 		"sha256": "c09cdda9a8dfe45fd6dae79e787ef3d3665537dc41d9e77c0d282ad9263aa9ff",
 		"size": 149172,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.DVHudHueMod/2.0.0/DVHudHueMod.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.DVHudHueMod/2.0.0/DVHudHueMod.zip",
+		"name": "DVHudHueMod",
+		"display": "DVHudHueMod (wt.DVHudHueMod)"
 	},
 	"hev.DifficultyTweaker": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/DifficultyTweaker/refs/heads/main/Mod.manifest",
@@ -283,7 +333,9 @@
 		"file_name": "DifficultyTweaker.zip",
 		"sha256": "d33dcd52a3091d7373c0f7f4c615f1604c73b7479b8276f7c2f425e400315e93",
 		"size": 27003,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.DifficultyTweaker/1.0.1/DifficultyTweaker.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.DifficultyTweaker/1.0.1/DifficultyTweaker.zip",
+		"name": "Difficulty Tweaker",
+		"display": "Difficulty Tweaker (hev.DifficultyTweaker)"
 	},
 	"wt.AutopilotComfortToggle": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/AutopilotComfortToggle/main/Mod.manifest",
@@ -294,7 +346,9 @@
 		"file_name": "AutopilotComfortToggle.zip",
 		"sha256": "f5a5191913c1df9d32d59725431de359d9d2c9a7db00092c0123ef7c9c8fe5e4",
 		"size": 7684,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.AutopilotComfortToggle/1.0.0/AutopilotComfortToggle.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.AutopilotComfortToggle/1.0.0/AutopilotComfortToggle.zip",
+		"name": "Autopilot Comfort Limiter Toggle",
+		"display": "Autopilot Comfort Limiter Toggle (wt.AutopilotComfortToggle)"
 	},
 	"wt.RapidSynchro": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/RapidSynchro/refs/heads/main/Mod.manifest",
@@ -305,7 +359,9 @@
 		"file_name": "RapidSynchro.zip",
 		"sha256": "3fcb3cd8e9be7df74fd96ff73332194e707df4015c88b8f6d7b367cb7dc7fc81",
 		"size": 13885,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.RapidSynchro/1.2.1/RapidSynchro.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.RapidSynchro/1.2.1/RapidSynchro.zip",
+		"name": "RapidSynchro",
+		"display": "RapidSynchro (wt.RapidSynchro)"
 	},
 	"paradoxedge.thrusters": {
 		"manifest_url": "https://raw.githubusercontent.com/Paradox-Edge/P-T_Pack/refs/heads/main/Mod.manifest",
@@ -316,7 +372,9 @@
 		"file_name": "P-TPack.zip",
 		"sha256": "877e26ee235ac79e3853a80a4830d834178c974100d692ae440f147da4d972c9",
 		"size": 18848,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/paradoxedge.thrusters/1.0.1/P-TPack.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/paradoxedge.thrusters/1.0.1/P-TPack.zip",
+		"name": "P-TPack",
+		"display": "P-TPack (paradoxedge.thrusters)"
 	},
 	"ophidium.PremiumAutopilots": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/FullMineralNames/refs/heads/main/Mod.manifest",
@@ -327,7 +385,9 @@
 		"file_name": "FullMineralNames.zip",
 		"sha256": "833fa426901161b31801545531fab5369c73cf7fba66994fefb20ea1868568e9",
 		"size": 64000,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/ophidium.PremiumAutopilots/1.2.1/FullMineralNames.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/ophidium.PremiumAutopilots/1.2.1/FullMineralNames.zip",
+		"name": "FullMineralNames",
+		"display": "FullMineralNames (ophidium.PremiumAutopilots)"
 	},
 	"hev.RockPersist": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/PersistentFracturing/refs/heads/main/Mod.manifest",
@@ -338,7 +398,9 @@
 		"file_name": "PersistentFracturing.zip",
 		"sha256": "a4e4fe40dd9fe8300c3724b57600b0a01e30046fce889bb6522a780109733cac",
 		"size": 7528,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.RockPersist/1.0.2/PersistentFracturing.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.RockPersist/1.0.2/PersistentFracturing.zip",
+		"name": "Persistent Fracturing",
+		"display": "Persistent Fracturing (hev.RockPersist)"
 	},
 	"wt.SkinSelector": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/SkinSelector/refs/heads/main/Mod.manifest",
@@ -349,7 +411,9 @@
 		"file_name": "SkinSelector.zip",
 		"sha256": "ae6a996c53fd9d3a513af782f6fb8b4d7cb19d30379d8ec4b927f14b1e874cd2",
 		"size": 293537,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.SkinSelector/1.0.0/SkinSelector.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.SkinSelector/1.0.0/SkinSelector.zip",
+		"name": "Skin Selector",
+		"display": "Skin Selector (wt.SkinSelector)"
 	},
 	"hev.ImprobabilityDrive": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/InfiniteImprobabilityDrive/refs/heads/main/Mod.manifest",
@@ -360,7 +424,9 @@
 		"file_name": "InfiniteImprobabilityDrive.zip",
 		"sha256": "d054e29db447cc944b461c61a8642dd61b6a117124980aa73087c087f670b419",
 		"size": 9038,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.ImprobabilityDrive/1.0.1/InfiniteImprobabilityDrive.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.ImprobabilityDrive/1.0.1/InfiniteImprobabilityDrive.zip",
+		"name": "Infinite Improbability Drive",
+		"display": "Infinite Improbability Drive (hev.ImprobabilityDrive)"
 	},
 	"wt.EarthTourism": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/EarthTourism-Delta-V-Mod/main/Mod.manifest",
@@ -371,7 +437,9 @@
 		"file_name": "EarthTourism.zip",
 		"sha256": "4556ad735542fbc77ab24775bc5e86599dad4c5fbf94b5d15ac1d501f8035022",
 		"size": 67426,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.EarthTourism/1.0.0/EarthTourism.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.EarthTourism/1.0.0/EarthTourism.zip",
+		"name": "EarthTourism",
+		"display": "EarthTourism (wt.EarthTourism)"
 	},
 	"hev.FastSensors": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/EfficientSensorDisplays/refs/heads/main/Mod.manifest",
@@ -382,7 +450,9 @@
 		"file_name": "EfficientSensorDisplays.zip",
 		"sha256": "4dcfbb505c44b3ab9e0b74a6e264874d97f56f937cf12bcf131532227653a702",
 		"size": 55995,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.FastSensors/1.0.0/EfficientSensorDisplays.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.FastSensors/1.0.0/EfficientSensorDisplays.zip",
+		"name": "Efficient Sensor Displays",
+		"display": "Efficient Sensor Displays (hev.FastSensors)"
 	},
 	"hev.LIBRARY.AchievementIcons": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib-Achievement-Icons/refs/heads/main/Mod.manifest",
@@ -393,6 +463,8 @@
 		"file_name": "HevLib.Achievement.Icons.zip",
 		"sha256": "a1d005833f4fc6c181599e4996c3888f8ad20d0f6700b31be68dccadee0f5306",
 		"size": 11283887,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.LIBRARY.AchievementIcons/1.0.0/HevLib.Achievement.Icons.zip"
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.LIBRARY.AchievementIcons/1.0.0/HevLib.Achievement.Icons.zip",
+		"name": "HevLib Achievement Icons",
+		"display": "HevLib Achievement Icons (hev.LIBRARY.AchievementIcons)"
 	}
 }
