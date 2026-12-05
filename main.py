@@ -168,7 +168,7 @@ def topic_format(item, current_page):
                     
                     
                 else:
-                    print("MISSING MOD ID: " + path)
+                    print("COULDN'T FETCH MANIFEST AT " + path + ", ERR: " + str(fetch_zip.status_code))
                     sys.exit(1)
             else:
                 print("Couldn't fetch latest release at: " + latest_release_path)
@@ -238,12 +238,15 @@ for mod_id in mod_data:
         if not os.path.isdir(curver_zip_path):
             print("mod version store doesn't exist, ensuring update: " + curver_zip_path)
             needs_update = True
-        if not os.path.isfile(curver_zip_path + mod_data[mod_id].get("file_name","file.zip")):
+        
+        zip_file_name = mod_data[mod_id].get("file_name","file.zip")
+        
+        if not os.path.isfile(curver_zip_path + zip_file_name):
             print("mod version file doesn't exist, ensuring update: " + curver_zip_path)
             needs_update = True
-
-        zip = zipfile.ZipFile(curver_zip_path)
-        print("Files for zip file " + curver_zip_path + ": " + str(zip.namelist()))
+        
+#        zip = zipfile.ZipFile(curver_zip_path + zip_file_name)
+#        print("Files for zip file " + curver_zip_path + ": " + str(zip.namelist()))
         
         for ln in str(response.text).split("\n"):
             line = ln.strip()
