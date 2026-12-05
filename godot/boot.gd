@@ -46,6 +46,8 @@ class RUNNER:
 	
 	var mod_download_urls : Dictionary = Dictionary()
 	
+	var mod_name_refs : Dictionary = Dictionary()
+	
 	var zip_lib : NativeScript = create_library(exe_path)
 	
 	func run() -> void:
@@ -90,6 +92,12 @@ class RUNNER:
 			file.close()
 	
 	const ver_string_format = "%s.%s.%s"
+	const SUPPORTED_DRIVER_DIRS = PoolStringArray([
+		"HEVLIB_EQUIPMENT_DRIVER_TAGS",
+		"HEVLIB_MENU",
+		"HEVLIB_MINERAL_DRIVER_TAGS",
+		"HEVLIB_DRIVERS",
+	])
 	
 	func fetch_mod_update_data():
 		file.open(manifest_store_file,File.READ)
@@ -138,17 +146,24 @@ class RUNNER:
 				elif not file.file_exists(latest_zip_file):
 					printerr("mod version file doesn't exist, ensuring update: ",latest_zip_file)
 					do_update = true
-				else:
-					var zip : Reference = zip_lib.new()
-					if zip.open_read(latest_zip_file) == OK:
-						var list : PoolStringArray = zip.list_files()
-						for fn in list:
-							var this_filename : String = fn.get_file().to_lower()
-							if this_filename.get_extension() == "manifest" and this_filename.begins_with("mod"):
-								var this_version : PoolIntArray = get_version_from_manifest(zip.read_file(fn).get_string_from_utf8())
-								if cur_ver_arr != this_version and compare_version_arrays(cur_ver_arr,this_version):
-									do_update = true
-								break
+				var zip : Reference = zip_lib.new()
+				if zip.open_read(latest_zip_file) == OK:
+					var list : PoolStringArray = zip.list_files()
+					var op_ctr : int = 1 if do_update else 0
+					for fn in list:
+						var tf : String = fn.get_file()
+						var this_filename : String = tf.to_lower()
+						if not do_update and this_filename.get_extension() == "manifest" and this_filename.begins_with("mod"):
+							var this_version : PoolIntArray = get_version_from_manifest(zip.read_file_as_string(fn))
+							if cur_ver_arr != this_version and compare_version_arrays(cur_ver_arr,this_version):
+								do_update = true
+								op_ctr += 1
+						if tf.get_basename() == "REPLACE_TRANSLATIONS" and this_filename.get_extension().to_lower() == "gd":
+							if fn.get_slice("/",1) in SUPPORTED_DRIVER_DIRS:
+								load_tl(zip.read_file_as_string(fn).replace("\r",""),zip)
+						if op_ctr > 1:
+							break
+				zip.close()
 				if do_update:
 					print("Out of date, fetching new version for ", mod_id)
 					mod_data["major"] = newver_major
@@ -197,9 +212,104 @@ class RUNNER:
 			mod_data["size"] = file.get_len()
 			file.close()
 			mod_data["download_url"] = "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/%s/%s/%s" % [mod_id,thisVer,thisZipfileName]
+			var mod_name : String = TranslationServer.translate(mod_name_refs.get(mod_id,thisZipfileName.get_basename()))
+			mod_data["name"] = mod_name
+			mod_data["display"] = "%s (%s)" % [mod_name,mod_id]
 		file.open(manifest_store_file,File.WRITE)
 		file.store_string(JSON.print(all_mod_data,"\t"))
 		file.close()
+	
+	func load_tl(string : String,zip : Reference):
+		var gd : GDScript = GDScript.new()
+		gd.set_source_code(string)
+		gd.reload()
+		var translations : Dictionary = gd.get_script_constant_map().get("TRANSLATIONS",Dictionary())
+		translations.erase("master_locale")
+		
+		if "file" in translations:
+			var tlFiles : Dictionary = translations["file"]
+			for tl in tlFiles.keys():
+				var d = tlFiles[tl]
+				var delim : String = "|"
+				if d is String:
+					delim = d
+				elif d is Dictionary:
+					delim = d.get("string",delim)
+				
+				var dict : Dictionary = translation_file_to_dictionary(zip.read_file_as_string(tl.trim_prefix("res://")).replace("\r",""),delim)
+				for lang in dict:
+					if not lang in translations:
+						translations[lang] = Dictionary()
+					translations[lang].merge(dict[lang],true)
+			translations.erase("file")
+		for language in translations:
+			var tl : Translation = Translation.new()
+			tl.locale = language
+			var lang : Dictionary = translations[language]
+			for t in lang.keys():
+				var v = lang[t]
+				if v is String:
+					tl.add_message(t,v.c_unescape())
+				elif v is Dictionary:
+					tl.add_message(t,v.string.c_unescape())
+			TranslationServer.add_translation(tl)
+		
+	
+	func translation_file_to_dictionary(text : String, delimiter : String = "|") -> Dictionary:
+		var dictionary : Dictionary = Dictionary()
+		var lines : PoolStringArray = text.replace("\r","").split("\n")
+		
+		var lang_data : String = lines[0]
+		var language_lines : PoolStringArray = lang_data.split(delimiter)
+		if not language_lines[0] == "locale":
+			return Dictionary()
+		if language_lines.size() < 2:
+			return Dictionary()
+		var languages : Array = Array()
+		var lsize : int = language_lines.size()
+		var lindex : int = 1
+		while lindex < lsize:
+			languages.append(language_lines[lindex])
+			lindex += 1
+		
+		for lang in languages:
+			dictionary[lang] = Dictionary()
+		var translation_count : int = 0
+		var size : int = lines.size()
+		var index : int = 1
+		while index < size:
+			var line : String = lines[index]
+			if not line:
+				index += 1
+				continue
+			if line.begins_with("#"):
+				continue
+			var line_split : PoolStringArray = line.split(delimiter)
+			var split_size : int = line_split.size()
+			var lang_size : int = languages.size()
+			if split_size > 2:
+				var i : int = 0
+				while i < split_size:
+					if line_split[i].ends_with("\\") and i < split_size:
+						line_split[i] = line_split[i].rstrip("\\") + delimiter + line_split[i + 1]
+						line_split.remove(i + 1)
+						split_size -= 1
+					i += 1
+			if split_size == 1:
+				index += 1
+				continue
+			if split_size - 1 < lang_size:
+				index += 1
+				continue
+			var translation_string : String = line_split[0]
+			var tlindex : int = 0
+			while tlindex < lang_size:
+				var lang : String = languages[tlindex]
+				dictionary[lang][translation_string] = line_split[tlindex + 1]
+				tlindex += 1
+			index += 1
+			translation_count += 1
+		return dictionary
 	
 	static func checkIfAcceptable(n : Dictionary):
 		if n["draft"]:
@@ -207,9 +317,13 @@ class RUNNER:
 		else:
 			return true
 	
-	static func get_version_from_manifest(txt : String) -> PoolIntArray:
+	func get_version_from_manifest(txt : String) -> PoolIntArray:
 		var manifest : ConfigFile = ConfigFile.new()
 		manifest.parse(txt)
+		var mname : String = manifest.get_value("mod_information","name","")
+		var mid : String = manifest.get_value("mod_information","id","")
+		if mname and mid:
+			mod_name_refs[mid] = mname
 		return PoolIntArray([int(manifest.get_value("version","version_major",0)),int(manifest.get_value("version","version_minor",0)),int(manifest.get_value("version","version_bugfix",0))])
 	
 	static func compare_versions(primary_major : int,primary_minor : int,primary_bugfix : int, compare_major : int, compare_minor : int, compare_bugfix : int,invert : bool = false) -> bool:
@@ -288,7 +402,7 @@ class RUNNER:
 		
 		var rmd : Array = yield(fetch_chunk(mod_details_url),"completed")
 		if is_successful(rmd):
-			var formatted_details : Dictionary = get_mod_details_from_text(rmd[3].get_string_from_utf8())
+			var formatted_details : Dictionary = get_mod_details_from_text(rmd[3].get_string_from_utf8().replace("\r",""))
 			var mod_id : String = formatted_details["header_data"].get("MOD_ID","")
 			if mod_id:
 				var release_download : String = "https://api.github.com/repos/%s/releases" % entry_name
