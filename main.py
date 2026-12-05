@@ -314,8 +314,10 @@ for mod_id in mod_data:
         print("failed to fetch manifest " + manifestpath)
         sys.exit(1)
     thisVer = ver_string_format % (mod_data[mod_id].get("major",0),mod_data[mod_id].get("minor",0),mod_data[mod_id].get("bugfix",0))
-    mrprc = current_zip_path + thisVer + "/" + mod_data[mod_id]["file_name"]
+    thisZipfileName = mod_data[mod_id]["file_name"]
+    mrprc = current_zip_path + thisVer + "/" + thisZipfileName
     mod_data[mod_id]["sha256"] = sha256sum(mrprc)
     mod_data[mod_id]["size"] = os.path.getsize(mrprc)
+    mod_data[mod_id]["download_url"] = "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/%s/%s/%s" % (this_mod_id,thisVer,thisZipfileName)
 mdrf = open(directory_path + "manifest_path_store.json", 'w', encoding="utf-8")
 json.dump(mod_data, mdrf, indent="\t")
