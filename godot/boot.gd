@@ -415,14 +415,17 @@ class RUNNER:
 		lib_config.set_value("general","load_once",true)
 		lib_config.set_value("general","symbol_prefix","godot_")
 		lib_config.set_value("general","singleton",false)
-		
-		match OS.get_name().to_lower():
+		var os_name : String = OS.get_name().to_lower()
+		print("Building lib for OS [",os_name,"]")
+		match os_name:
 			"windows":
 				lib_config.set_value("entry","Windows.64",exePath + "miniz.dll")
 				lib_config.set_value("dependencies","Windows.64",Array())
 			"x11":
 				lib_config.set_value("entry","X11.64",exePath + "libminiz.so")
 				lib_config.set_value("dependencies","X11.64",Array())
+			_:
+				print("UNEXPECTED ERR: OS [",os_name,"] IS NOT SET UP!")
 		
 		var lib : GDNativeLibrary = GDNativeLibrary.new()
 		lib.set_config_file(lib_config)
