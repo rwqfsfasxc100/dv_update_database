@@ -242,7 +242,7 @@ for mod_id in mod_data:
             print("mod version file doesn't exist, ensuring update: " + curver_zip_path)
             needs_update = True
         
-        print("Files for zip file " + curver_zip_path + ": " + str(ZipFile.namelist()))
+        print("Files for zip file " + curver_zip_path + ": " + str(zipfile.namelist()))
         
         for ln in str(response.text).split("\n"):
             line = ln.strip()
