@@ -242,17 +242,18 @@ class RUNNER:
 						translations[lang] = Dictionary()
 					translations[lang].merge(dict[lang],true)
 			translations.erase("file")
-		for language in translations:
-			var tl : Translation = Translation.new()
-			tl.locale = language
-			var lang : Dictionary = translations[language]
-			for t in lang.keys():
-				var v = lang[t]
-				if v is String:
-					tl.add_message(t,v.c_unescape())
-				elif v is Dictionary:
-					tl.add_message(t,v.string.c_unescape())
-			TranslationServer.add_translation(tl)
+		var lang_keys : PoolStringArray = PoolStringArray(translations.keys())
+		var target_lang : String = "en" if "en" in lang_keys else lang_keys[0]
+		var tl : Translation = Translation.new()
+		tl.locale = target_lang
+		var lang : Dictionary = translations[target_lang]
+		for t in lang.keys():
+			var v = lang[t]
+			if v is String:
+				tl.add_message(t,v.c_unescape())
+			elif v is Dictionary:
+				tl.add_message(t,v.string.c_unescape())
+		TranslationServer.add_translation(tl)
 		
 	
 	func translation_file_to_dictionary(text : String, delimiter : String = "|") -> Dictionary:
