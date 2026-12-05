@@ -32,7 +32,6 @@ class RUNNER:
 	var exe_path : String = base_exe_path + "/"
 	var directory_path : String = base_exe_path.get_base_dir() + "/"
 	
-	var topic_path : String = directory_path + "topic_store/"
 	var zip_path : String = directory_path + "zip_store/"
 	
 	var fetcher_store : String = directory_path + "github_fetcher_store/"
@@ -71,9 +70,6 @@ class RUNNER:
 	func init_dirs() -> void:
 		print("WORKING DIR: ",directory_path)
 		
-		if not dir.dir_exists(topic_path):
-			dir.make_dir_recursive(topic_path)
-		
 		if not dir.dir_exists(zip_path):
 			dir.make_dir_recursive(zip_path)
 		
@@ -98,10 +94,10 @@ class RUNNER:
 		"HEVLIB_MINERAL_DRIVER_TAGS",
 		"HEVLIB_DRIVERS",
 	])
-	
+	var all_mod_data : Dictionary = Dictionary()
 	func fetch_mod_update_data():
 		file.open(manifest_store_file,File.READ)
-		var all_mod_data : Dictionary = JSON.parse(file.get_as_text()).result
+		all_mod_data = JSON.parse(file.get_as_text()).result
 		file.close()
 		
 		var github_keys : PoolStringArray = PoolStringArray(mod_download_urls.keys())
@@ -198,7 +194,7 @@ class RUNNER:
 							var additional : PoolStringArray = PoolStringArray()
 							if mod_id in github_keys:
 								additional.append(mod_download_urls[mod_id])
-							download_chunk(download_url,zip_file,additional)
+							download_chunk(download_url,zip_file,additional,mod_id)
 					else:
 						kill("failed to fetch mod info for " + github_url)
 			else:
@@ -215,9 +211,6 @@ class RUNNER:
 			var mod_name : String = TranslationServer.translate(mod_name_refs.get(mod_id,thisZipfileName.get_basename()))
 			mod_data["name"] = mod_name
 			mod_data["display"] = "%s (%s)" % [mod_name,mod_id]
-		file.open(manifest_store_file,File.WRITE)
-		file.store_string(JSON.print(all_mod_data,"\t"))
-		file.close()
 	
 	func load_tl(string : String,zip : Reference):
 		var gd : GDScript = GDScript.new()
@@ -385,7 +378,6 @@ class RUNNER:
 	
 	const details_url = "https://raw.githubusercontent.com/%s/refs/heads/%s/MOD_DETAILS.txt"
 	func process_topic_data(topic_data : Array):
-		var topic_filepath : String = topic_path + "topic_data.json"
 		file.open(compiled_topic_file,File.READ)
 		var current_topic_data : Dictionary = JSON.parse(file.get_as_text()).result
 		file.close()
@@ -477,7 +469,7 @@ class RUNNER:
 		data["readme"] = desc
 		return data
 	
-	func download_chunk(url : String, file_path : String,alt_paths : PoolStringArray = PoolStringArray()):
+	func download_chunk(url : String, file_path : String,alt_paths : PoolStringArray = PoolStringArray(),mod_id : String = ""):
 		var fn : String = file_path.get_file()
 		print("Downloading ",fn)
 		var http : HTTPRequest = HTTPRequest.new()
@@ -490,6 +482,11 @@ class RUNNER:
 		if alt_paths:
 			for i in alt_paths:
 				dir.copy(file_path,i)
+		if mod_id:
+			all_mod_data[mod_id]["sha256"] = file.get_sha256(file_path)
+			file.open(file_path,File.READ)
+			all_mod_data[mod_id]["size"] = file.get_len()
+			file.close()
 		http.queue_free()
 	
 	func fetch_chunk(url : String):
@@ -580,6 +577,8 @@ class RUNNER:
 		if get_child_count():
 			print("Unfinished downloads, waiting on ",get_child_count()," files")
 			yield(self,"can_now_exit")
-		
+		file.open(manifest_store_file,File.WRITE)
+		file.store_string(JSON.print(all_mod_data,"\t"))
+		file.close()
 		print("!!!   FINISHED IN [%d]   !!!" % OS.get_ticks_msec())
 		tree.call_deferred("quit",0)
