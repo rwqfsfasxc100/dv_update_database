@@ -318,6 +318,6 @@ for mod_id in mod_data:
     mrprc = current_zip_path + thisVer + "/" + thisZipfileName
     mod_data[mod_id]["sha256"] = sha256sum(mrprc)
     mod_data[mod_id]["size"] = os.path.getsize(mrprc)
-    mod_data[mod_id]["download_url"] = "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/%s/%s/%s" % (this_mod_id,thisVer,thisZipfileName)
+    mod_data[mod_id]["download_url"] = "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/%s/%s/%s" % (mod_id,thisVer,thisZipfileName)
 mdrf = open(directory_path + "manifest_path_store.json", 'w', encoding="utf-8")
 json.dump(mod_data, mdrf, indent="\t")
