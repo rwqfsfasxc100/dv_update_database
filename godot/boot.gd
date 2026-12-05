@@ -424,6 +424,9 @@ class RUNNER:
 			"x11":
 				lib_config.set_value("entry","X11.64",exePath + "libminiz.so")
 				lib_config.set_value("dependencies","X11.64",Array())
+			"server":
+				lib_config.set_value("entry","Server.64",exePath + "libminiz.so")
+				lib_config.set_value("dependencies","Server.64",Array())
 			_:
 				print("UNEXPECTED ERR: OS [",os_name,"] IS NOT SET UP!")
 		
