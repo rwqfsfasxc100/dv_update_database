@@ -128,15 +128,15 @@ class RUNNER:
 				var do_update : bool = false
 				
 				if not dir.dir_exists(zip_dir):
-					print("mod zip store doesn't exist, ensuring update: ",zip_dir)
+					printerr("mod zip store doesn't exist, ensuring update: ",zip_dir)
 					do_update = true
 				elif cur_ver_arr != new_ver_arr and compare_version_arrays(new_ver_arr,cur_ver_arr):
 					do_update = true
 				elif not dir.dir_exists(latest_zip_dir):
-					print("mod version store doesn't exist, ensuring update: ",latest_zip_dir)
+					printerr("mod version store doesn't exist, ensuring update: ",latest_zip_dir)
 					do_update = true
 				elif not file.file_exists(latest_zip_file):
-					print("mod version file doesn't exist, ensuring update: ",latest_zip_file)
+					printerr("mod version file doesn't exist, ensuring update: ",latest_zip_file)
 					do_update = true
 				else:
 					var zip : Reference = zip_lib.new()
@@ -324,7 +324,7 @@ class RUNNER:
 						download_chunk(icon_url,icon_filepath)
 					else:
 						icon_filepath = ""
-						print("ERROR: MISSING ICON FOR " + mod_id)
+						printerr("ERROR: MISSING ICON FOR " + mod_id)
 					
 					current_topic_data[mod_id]["formatted"] = formatted_details
 					if icon_url:
@@ -336,7 +336,7 @@ class RUNNER:
 				else:
 					kill("Couldn't fetch latest release at: " + release_download)
 		else:
-			print("Couldn't fetch MOD_DETAILS.txt for [",entry_name,"]")
+			printerr("Couldn't fetch MOD_DETAILS.txt for [",entry_name,"]")
 		fetching_for_mod_details -= 1
 		if fetching_for_mod_details < 1:
 			emit_signal("mod_details_finished")
@@ -428,7 +428,7 @@ class RUNNER:
 				lib_config.set_value("entry","Server.64",exePath + "libminiz.so")
 				lib_config.set_value("dependencies","Server.64",Array())
 			_:
-				print("UNEXPECTED ERR: OS [",os_name,"] IS NOT SET UP!")
+				printerr("UNEXPECTED ERR: OS [",os_name,"] IS NOT SET UP!")
 		
 		var lib : GDNativeLibrary = GDNativeLibrary.new()
 		lib.set_config_file(lib_config)
