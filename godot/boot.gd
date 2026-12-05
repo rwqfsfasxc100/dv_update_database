@@ -200,14 +200,8 @@ class RUNNER:
 			else:
 				kill("failed to fetch manifest " + manifest_url)
 			
-			var thisVer : String = ver_string_format % [mod_data.get("major",0),mod_data.get("minor",0),mod_data.get("bugfix",0)]
 			var thisZipfileName : String = mod_data["file_name"]
-			var mrprc : String = zip_dir + thisVer + "/" + thisZipfileName
-			mod_data["sha256"] = file.get_sha256(mrprc)
-			file.open(mrprc,File.READ)
-			mod_data["size"] = file.get_len()
-			file.close()
-			mod_data["download_url"] = "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/%s/%s/%s" % [mod_id,thisVer,thisZipfileName]
+			mod_data["download_url"] = "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/%s/%s/%s" % [mod_id,ver_string_format % [mod_data.get("major",0),mod_data.get("minor",0),mod_data.get("bugfix",0)],thisZipfileName]
 			var mod_name : String = TranslationServer.translate(mod_name_refs.get(mod_id,thisZipfileName.get_basename()))
 			mod_data["name"] = mod_name
 			mod_data["display"] = "%s (%s)" % [mod_name,mod_id]
