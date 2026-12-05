@@ -11,15 +11,15 @@ on:
     types: [fetch_data_gd]
 
 jobs:
-  run-script:
+  gdscript:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         
-      - name: Execute GDScript
+      - name: execute script
         env:
           TEST_ENV: 9999
         run: |
           chmod +x ./godot/Godot_v3.6-stable_linux_headless.64
-          ./godot/Godot_v3.6-stable_linux_headless.64 --no-window -s godot/boot.gd -- "$TEST_ENV"
+          ./godot/Godot_v3.6-stable_linux_headless.64 --no-window -s godot/boot.gd "TE$TEST_ENV"
