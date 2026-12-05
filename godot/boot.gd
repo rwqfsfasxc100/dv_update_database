@@ -1,21 +1,456 @@
 extends SceneTree
 
+class_name BootSceneTree
+
 func _initialize() -> void:
+	multiplayer_poll = false
 	
-	var args : Array = OS.get_cmdline_args()
-	print(OS.get_processor_count())
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	quit(0)
+	var scene_path : String = OS.get_executable_path().get_base_dir() + "/runner.gd"
+	var file : File = File.new()
+	var scene : Node = RUNNER.new(self)
+	root.add_child(scene)
+	scene.run()
 
-
+class RUNNER:
+	extends Node
+	
+	# Max size of topic pages
+	# Cannot exceed 100, no point going lower except for testing
+	const page_size = 100
+	
+	
+	
+	var tree : SceneTree = null
+	
+	func _init(t : SceneTree) -> void:
+		tree = t
+	
+	var file : File = File.new()
+	var dir : Directory = Directory.new()
+	
+	var base_exe_path : String = OS.get_executable_path().get_base_dir()
+	var exe_path : String = base_exe_path + "/"
+	var directory_path : String = base_exe_path.get_base_dir() + "/"
+	
+	var topic_path : String = directory_path + "topic_store/"
+	var zip_path : String = directory_path + "zip_store/"
+	
+	var fetcher_store : String = directory_path + "github_fetcher_store/"
+	var fetcher_icon_path : String = fetcher_store + "icons/"
+	var fetcher_zip_path : String = fetcher_store + "zips/"
+	
+	var compiled_topic_file : String = fetcher_store + "compiled_topic_store.json"
+	var manifest_store_file : String = directory_path + "manifest_path_store.json"
+	
+	var header_arr : PoolStringArray = PoolStringArray()
+	
+	var mod_download_urls : Dictionary = Dictionary()
+	
+	var zip_lib : NativeScript = create_library(exe_path)
+	
+	func run() -> void:
+		var args : PoolStringArray = OS.get_cmdline_args()
+		for i in args:
+			args.remove(0)
+			if i == "--":
+				break
+			
+		var access_token : String = args[0]
+		if access_token:
+			header_arr.append("Authorization: token " + access_token)
+		init_dirs()
+		
+		yield(fetch_topic_pages(),"completed")
+		
+		yield(fetch_mod_update_data(),"completed")
+		
+		kill()
+	
+	func init_dirs() -> void:
+		print("WORKING DIR: ",directory_path)
+		
+		if not dir.dir_exists(topic_path):
+			dir.make_dir_recursive(topic_path)
+		
+		if not dir.dir_exists(zip_path):
+			dir.make_dir_recursive(zip_path)
+		
+		if not dir.dir_exists(fetcher_store):
+			dir.make_dir_recursive(fetcher_store)
+		
+		if not dir.dir_exists(fetcher_icon_path):
+			dir.make_dir_recursive(fetcher_icon_path)
+		
+		if not dir.dir_exists(fetcher_zip_path):
+			dir.make_dir_recursive(fetcher_zip_path)
+		
+		if not file.file_exists(compiled_topic_file):
+			file.open(compiled_topic_file,File.WRITE)
+			file.store_string("{}")
+			file.close()
+	
+	const ver_string_format = "%s.%s.%s"
+	
+	func fetch_mod_update_data():
+		file.open(manifest_store_file,File.READ)
+		var all_mod_data : Dictionary = JSON.parse(file.get_as_text()).result
+		file.close()
+		
+		var github_keys : PoolStringArray = PoolStringArray(mod_download_urls.keys())
+		
+		for mod_id in all_mod_data.keys():
+			var mod_data : Dictionary = all_mod_data[mod_id]
+			var manifest_url : String = mod_data["manifest_url"]
+			print("fetching %s @ %s" % [mod_id,manifest_url])
+			
+			var zip_dir : String = zip_path + mod_id + "/"
+			
+			var manifest_fetch : Array = yield(fetch_chunk(manifest_url),"completed")
+			if is_successful(manifest_fetch):
+				var new_ver_arr : PoolIntArray = get_version_from_manifest(manifest_fetch[3].get_string_from_utf8())
+				
+				var zip_file_name : String = mod_data.get("file_name","file.zip")
+				
+				var curver_major : int = int(mod_data.get("major",0))
+				var curver_minor : int = int(mod_data.get("minor",0))
+				var curver_bugfix : int = int(mod_data.get("bugfix",0))
+				var oldver : String = ver_string_format % [curver_major,curver_minor,curver_bugfix]
+				
+				var newver_major : int = new_ver_arr[0]
+				var newver_minor : int = new_ver_arr[1]
+				var newver_bugfix : int = new_ver_arr[2]
+				
+				var cur_ver_arr : PoolIntArray = PoolIntArray([curver_major,curver_minor,curver_bugfix])
+				
+				var latest_zip_dir : String = zip_dir + oldver + "/"
+				var latest_zip_file : String = latest_zip_dir + zip_file_name
+				
+				var do_update : bool = false
+				
+				if not dir.dir_exists(zip_dir):
+					print("mod zip store doesn't exist, ensuring update: ",zip_dir)
+					do_update = true
+				elif cur_ver_arr != new_ver_arr and compare_version_arrays(new_ver_arr,cur_ver_arr):
+					do_update = true
+				elif not dir.dir_exists(latest_zip_dir):
+					print("mod version store doesn't exist, ensuring update: ",latest_zip_dir)
+					do_update = true
+				elif not file.file_exists(latest_zip_file):
+					print("mod version file doesn't exist, ensuring update: ",latest_zip_file)
+					do_update = true
+				else:
+					var zip : Reference = zip_lib.new()
+					if zip.open_read(latest_zip_file) == OK:
+						var list : PoolStringArray = zip.list_files()
+						for fn in list:
+							var this_filename : String = fn.get_file().to_lower()
+							if this_filename.get_extension() == "manifest" and this_filename.begins_with("mod"):
+								var this_version : PoolIntArray = get_version_from_manifest(zip.read_file(fn).get_string_from_utf8())
+								if cur_ver_arr != this_version and compare_version_arrays(cur_ver_arr,this_version):
+									do_update = true
+								break
+				if do_update:
+					print("Out of date, fetching new version for ", mod_id)
+					mod_data["major"] = newver_major
+					mod_data["minor"] = newver_minor
+					mod_data["bugfix"] = newver_bugfix
+					
+					var newver : String = ver_string_format % [newver_major,newver_minor,newver_bugfix]
+					var github_url : String = mod_data["github_url"].rstrip("/").replace("https://github.com/","https://api.github.com/repos/")
+					if not github_url.ends_with("/releases"):
+						github_url = github_url + "/releases"
+					
+					print("updating %s [v%s] from %s" % [manifest_url,newver,github_url])
+					var api_fetch : Array = yield(fetch_chunk(github_url),"completed")
+					if is_successful(api_fetch):
+						var data : Array = JSON.parse(api_fetch[3].get_string_from_utf8()).result
+						var download_url : String = ""
+						for n in data:
+							if checkIfAcceptable(n):
+								for asset in n["assets"]:
+									download_url = asset["browser_download_url"]
+									break
+								if download_url:
+									break
+						if download_url:
+							var this_zip_dir : String = zip_dir + newver + "/"
+							if not dir.dir_exists(this_zip_dir):
+								dir.make_dir_recursive(this_zip_dir)
+							var zipname : String = download_url.get_file()
+							mod_data["file_name"] = zipname
+							var zip_file : String = this_zip_dir + zipname
+							print("downloading mod zip from %s to %s " % [download_url,zip_file])
+							var additional : PoolStringArray = PoolStringArray()
+							if mod_id in github_keys:
+								additional.append(mod_download_urls[mod_id])
+							download_chunk(download_url,zip_file,additional)
+					else:
+						kill("failed to fetch mod info for " + github_url)
+			else:
+				kill("failed to fetch manifest " + manifest_url)
+			
+			var thisVer : String = ver_string_format % [mod_data.get("major",0),mod_data.get("minor",0),mod_data.get("bugfix",0)]
+			var thisZipfileName : String = mod_data["file_name"]
+			var mrprc : String = zip_dir + thisVer + "/" + thisZipfileName
+			mod_data["sha256"] = file.get_sha256(mrprc)
+			file.open(mrprc,File.READ)
+			mod_data["size"] = file.get_len()
+			file.close()
+			mod_data["download_url"] = "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/%s/%s/%s" % [mod_id,thisVer,thisZipfileName]
+	
+	static func checkIfAcceptable(n : Dictionary):
+		if n["draft"]:
+			return false
+		else:
+			return true
+	
+	static func get_version_from_manifest(txt : String) -> PoolIntArray:
+		var manifest : ConfigFile = ConfigFile.new()
+		manifest.parse(txt)
+		return PoolIntArray([int(manifest.get_value("version","version_major",0)),int(manifest.get_value("version","version_minor",0)),int(manifest.get_value("version","version_bugfix",0))])
+	
+	static func compare_versions(primary_major : int,primary_minor : int,primary_bugfix : int, compare_major : int, compare_minor : int, compare_bugfix : int,invert : bool = false) -> bool:
+		if invert:
+			if primary_major > compare_major:
+				return false
+			elif primary_major == compare_major:
+				if primary_minor > compare_minor:
+					return false
+				elif primary_minor == compare_minor:
+					if primary_bugfix >= compare_bugfix:
+						return false
+			return true
+		else:
+			if primary_major < compare_major:
+				return false
+			elif primary_major == compare_major:
+				if primary_minor < compare_minor:
+					return false
+				elif primary_minor == compare_minor:
+					if primary_bugfix < compare_bugfix:
+						return false
+			return true
+	
+	static func compare_version_arrays(primary : PoolIntArray, compare : PoolIntArray,invert : bool = false) -> bool:
+		if primary.size() < 3 or compare.size() < 3:
+			return false
+		var primary_major : int = primary[0]
+		var primary_minor : int = primary[1]
+		var primary_bugfix : int = primary[2]
+		var compare_major : int = compare[0]
+		var compare_minor : int = compare[1]
+		var compare_bugfix : int = compare[2]
+		return compare_versions(primary_major,primary_minor,primary_bugfix, compare_major, compare_minor, compare_bugfix,invert)
+	
+	func fetch_topic_pages():
+		var initial_url : String = topic_url % [page_size,1]
+		print("Getting initial topic page @ ",initial_url)
+		
+		var response : Array = yield(fetch_chunk(initial_url),"completed")
+		if is_successful(response):
+			print("Fetched initial topic data")
+			var tdd : Dictionary = JSON.parse(response[3].get_string_from_utf8()).result
+			var topic_data : Array = tdd.items
+			topic_ctr = int(ceil(float(tdd.total_count) / page_size)) - 1
+			if topic_ctr:
+				request_topic_pages()
+				yield(self,"extra_topic_fetch_complete")
+				topic_data.append_array(topic_out)
+				topic_out.clear()
+			
+			yield(process_topic_data(topic_data),"completed")
+			
+		else:
+			kill("Initial topic fetch failed")
+	
+	var fetching_for_mod_details : int = 0
+	
+	const details_url = "https://raw.githubusercontent.com/%s/refs/heads/%s/MOD_DETAILS.txt"
+	func process_topic_data(topic_data : Array):
+		var topic_filepath : String = topic_path + "topic_data.json"
+		file.open(compiled_topic_file,File.READ)
+		var current_topic_data : Dictionary = JSON.parse(file.get_as_text()).result
+		file.close()
+		
+		fetching_for_mod_details = topic_data.size()
+		for t in fetching_for_mod_details:
+			process_mod_details_entry(topic_data.pop_back(), current_topic_data)
+		yield(self,"mod_details_finished")
+	
+	signal mod_details_finished()
+	
+	func process_mod_details_entry(entry : Dictionary, current_topic_data : Dictionary):
+		var entry_name : String = entry.full_name
+		var mod_details_url : String = details_url % [entry_name,entry.default_branch]
+		
+		var rmd : Array = yield(fetch_chunk(mod_details_url),"completed")
+		if is_successful(rmd):
+			var formatted_details : Dictionary = get_mod_details_from_text(rmd[3].get_string_from_utf8())
+			var mod_id : String = formatted_details["header_data"].get("MOD_ID","")
+			if mod_id:
+				var release_download : String = "https://api.github.com/repos/%s/releases" % entry_name
+				
+				var rrd : Array = yield(fetch_chunk(release_download),"completed")
+				if is_successful(rrd):
+					var release_fetch : Dictionary = JSON.parse(rrd[3].get_string_from_utf8()).result[0]["assets"][0]
+					
+					var entry_owner : Dictionary = entry.owner
+					var custom_filename : String = formatted_details["header_data"].get("MOD_ZIP_NAME","")
+					
+					var zip_name : String = custom_filename if custom_filename else release_fetch.name
+					var zip_url : String = release_fetch.browser_download_url
+					
+					if not "AUTHOR" in formatted_details["header_data"]:
+						formatted_details["header_data"]["AUTHOR"] = entry_owner.get("login","")
+					
+					var zip_dir : String = fetcher_zip_path + mod_id + "/"
+					if not dir.dir_exists(zip_dir):
+						dir.make_dir_recursive(zip_dir)
+					
+					mod_download_urls[mod_id] = zip_dir + zip_name
+					
+					var avatar_url : String = entry_owner.get("avatar_url","")
+					
+					var icon_url : String = formatted_details["header_data"].get("MOD_ICON",avatar_url)
+					if not icon_url:
+						icon_url = avatar_url
+					
+					if not mod_id in current_topic_data:
+						current_topic_data[mod_id] = Dictionary()
+					
+					var icon_filepath : String = fetcher_icon_path + mod_id + ".png"
+					
+					if icon_url:
+						download_chunk(icon_url,icon_filepath)
+					else:
+						icon_filepath = ""
+						print("ERROR: MISSING ICON FOR " + mod_id)
+					
+					current_topic_data[mod_id]["formatted"] = formatted_details
+					if icon_url:
+						current_topic_data[mod_id]["icon_path"] = "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/github_fetcher_store/icons/" + mod_id + ".png"
+					else:
+						current_topic_data[mod_id]["icon_path"] = ""
+					current_topic_data[mod_id]["zip_filename"] = "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/github_fetcher_store/zips/" + mod_id + "/" + zip_name
+					print("Finished building topic for [",mod_id,"]")
+				else:
+					kill("Couldn't fetch latest release at: " + release_download)
+		else:
+			print("Couldn't fetch MOD_DETAILS.txt for [",entry_name,"]")
+		fetching_for_mod_details -= 1
+		if fetching_for_mod_details < 1:
+			emit_signal("mod_details_finished")
+	
+	static func get_mod_details_from_text(text : String) -> Dictionary:
+		var data : Dictionary = {"header_data":Dictionary(),"readme":""}
+		var desc : String = ""
+		for ln in text.split("\n"):
+			var line : String = ln.strip_edges()
+			if line.begins_with(";"):
+				var lsplit : PoolStringArray = line.trim_prefix(";").split("|")
+				if lsplit.size() == 2:
+					data["header_data"][lsplit[0]] = lsplit[1]
+			else:
+				desc += line + "\n"
+		data["readme"] = desc
+		return data
+	
+	func download_chunk(url : String, file_path : String,alt_paths : PoolStringArray = PoolStringArray()):
+		var fn : String = file_path.get_file()
+		print("Downloading ",fn)
+		var http : HTTPRequest = HTTPRequest.new()
+		add_child(http)
+		http.download_file = file_path
+		http.request(url,header_arr)
+		http.connect("tree_exited",self,"check_for_exit")
+		yield(http,"request_completed")
+		print("Finished downloading ",fn)
+		if alt_paths:
+			for i in alt_paths:
+				dir.copy(file_path,i)
+		http.queue_free()
+	
+	func fetch_chunk(url : String):
+		print("Fetching ",url)
+		var http : HTTPRequest = HTTPRequest.new()
+		add_child(http)
+		http.request(url,header_arr)
+		http.connect("tree_exited",self,"check_for_exit")
+		var out : Array = yield(http,"request_completed")
+		http.queue_free()
+		return out
+	
+	func is_successful(response : Array):
+		var error : int = response[0]
+		var code : int = response[1]
+		return error == OK and code >= HTTPClient.RESPONSE_OK and code < 298
+	
+	const topic_url = "https://api.github.com/search/repositories?q=topic:delta-v-rings-of-saturn&per_page=%d&page=%d"
+	
+	func request_topic_pages():
+		for page_num in topic_ctr:
+			page_num += 2
+			var url : String = topic_url % [page_size,page_num]
+			print("Getting topic page ", page_num, " @ ",url)
+			topic_request_completed(yield(fetch_chunk(url),"completed"))
+	
+	var topic_ctr : int = 0
+	var topic_out : Array = Array()
+	signal extra_topic_fetch_complete()
+	func topic_request_completed(response : Array) -> void:
+		topic_ctr -= 1
+		if is_successful(response):
+			var data : Dictionary = JSON.parse(response[3].get_string_from_utf8()).result
+			topic_out.append_array(data.items)
+			print("Topic part fetched successfully; ",data.size()," entries found")
+		else:
+			kill("Topic part failed to fetch")
+		if topic_ctr < 1:
+			topic_ctr = 0
+			emit_signal("extra_topic_fetch_complete")
+	
+	func create_library(exePath : String) -> NativeScript:
+		var lib_config : ConfigFile = ConfigFile.new()
+		lib_config.set_value("general","singleton",false)
+		lib_config.set_value("general","load_once",true)
+		lib_config.set_value("general","symbol_prefix","godot_")
+		lib_config.set_value("general","singleton",false)
+		
+		match OS.get_name().to_lower():
+			"windows":
+				lib_config.set_value("entry","Windows.64",exePath + "miniz.dll")
+				lib_config.set_value("dependencies","Windows.64",Array())
+			"x11":
+				lib_config.set_value("entry","X11.64",exePath + "libminiz.so")
+				lib_config.set_value("dependencies","X11.64",Array())
+		
+		var lib : GDNativeLibrary = GDNativeLibrary.new()
+		lib.set_config_file(lib_config)
+		
+		var nt : NativeScript = NativeScript.new()
+		nt.set_class_name("MinizGodot")
+		nt.resource_name = "MinizGodot"
+		nt.set_library(lib)
+		
+		return nt
+	
+	var exiting : bool = false
+	signal can_now_exit
+	
+	func check_for_exit():
+		if exiting:
+			var cc : int = get_child_count()
+			print("Finished download before exit, ",cc," downloads remain...")
+			if cc < 1:
+				emit_signal("can_now_exit")
+	
+	func kill(message : String = ""):
+		exiting = true
+		if message:
+			printerr("PROCESS KILLED: ",message)
+			tree.quit(1)
+		if get_child_count():
+			print("Unfinished downloads, waiting on ",get_child_count()," files")
+			yield(self,"can_now_exit")
+		print("!!!   FINISHED IN [%d]   !!!" % OS.get_ticks_msec())
+		tree.call_deferred("quit",0)
