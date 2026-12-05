@@ -197,6 +197,9 @@ class RUNNER:
 			mod_data["size"] = file.get_len()
 			file.close()
 			mod_data["download_url"] = "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/%s/%s/%s" % [mod_id,thisVer,thisZipfileName]
+		file.open(manifest_store_file,File.WRITE)
+		file.store_string(JSON.print(all_mod_data,"\t"))
+		file.close()
 	
 	static func checkIfAcceptable(n : Dictionary):
 		if n["draft"]:
@@ -458,5 +461,6 @@ class RUNNER:
 		if get_child_count():
 			print("Unfinished downloads, waiting on ",get_child_count()," files")
 			yield(self,"can_now_exit")
+		
 		print("!!!   FINISHED IN [%d]   !!!" % OS.get_ticks_msec())
 		tree.call_deferred("quit",0)
