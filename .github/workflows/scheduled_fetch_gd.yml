@@ -16,10 +16,24 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        
+      
       - name: execute script
         env:
           TOKEN_SECRET: ${{ secrets.TOKEN_SECRET }}
         run: |
           chmod +x ./godot/Godot_v3.6-stable_linux_headless.64
           ./godot/Godot_v3.6-stable_linux_headless.64 --no-window -s godot/boot.gd -- "$TOKEN_SECRET"
+      
+      - name: commit files
+        run: |
+          git config --global user.name 'rwqfsfasxc100'
+          git config --global user.email '123430291+rwqfsfasxc100@users.noreply.github.com'
+          git add -A
+          git remote set-url --push origin https://rwqfsfasxc100:$GITHUB_TOKEN@github.com/rwqfsfasxc100/dv_update_database
+          git diff-index --quiet HEAD || (git commit -a -m "updated mod database" --allow-empty)
+          
+      - name: push changes
+        uses: ad-m/github-push-action@v0.6.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          branch: main 
