@@ -394,6 +394,10 @@ class RUNNER:
 		for t in fetching_for_mod_details:
 			process_mod_details_entry(topic_data.pop_back(), current_topic_data)
 		yield(self,"mod_details_finished")
+		file.open(compiled_topic_file,File.WRITE)
+		file.store_string(JSON.print(current_topic_data,"\t"))
+		file.close()
+		
 	
 	signal mod_details_finished()
 	
