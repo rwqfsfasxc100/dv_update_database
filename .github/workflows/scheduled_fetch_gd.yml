@@ -3,7 +3,7 @@ name: scheduled_fetch_gd
 on:
   #schedule:
   #  - cron: '20 4 * * *'
-  #workflow_dispatch:
+  workflow_dispatch:
   #workflow_run:
   #  workflows: ['add_mod_entry']
   #  types: [completed]
