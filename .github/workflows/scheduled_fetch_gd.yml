@@ -19,7 +19,7 @@ jobs:
         
       - name: execute script
         env:
-          TEST_ENV: 9999
+          TOKEN_SECRET: ${{ secrets.TOKEN_SECRET }}
         run: |
           chmod +x ./godot/Godot_v3.6-stable_linux_headless.64
-          ./godot/Godot_v3.6-stable_linux_headless.64 --no-window -s godot/boot.gd "TE$TEST_ENV"
+          ./godot/Godot_v3.6-stable_linux_headless.64 --no-window -s godot/boot.gd -- "$TOKEN_SECRET"
