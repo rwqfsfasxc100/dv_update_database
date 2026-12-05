@@ -3,6 +3,7 @@ import os
 import math
 import json
 import hashlib
+import zipfile
 
 from pathlib import PureWindowsPath
 
@@ -240,6 +241,8 @@ for mod_id in mod_data:
         if not os.path.isfile(curver_zip_path + mod_data[mod_id].get("file_name","file.zip")):
             print("mod version file doesn't exist, ensuring update: " + curver_zip_path)
             needs_update = True
+        
+        print("Files for zip file " + curver_zip_path + ": " + str(ZipFile.namelist()))
         
         for ln in str(response.text).split("\n"):
             line = ln.strip()
