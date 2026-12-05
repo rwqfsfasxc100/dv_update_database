@@ -7,7 +7,8 @@
 		"github_url": "https://github.com/rwqfsfasxc100/Industries-Of-Enceladus-Rewrite",
 		"file_name": "IndustriesOfEnceladusRewrite.zip",
 		"sha256": "224f1694f35517c37f3145776b0d35357422df752336ec6648a43731ad35ddfc",
-		"size": 13844232
+		"size": 13844232,
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.IndustriesOfEnceladus/2.11.3/IndustriesOfEnceladusRewrite.zip"
 	},
 	"hev.LIBRARY": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib/main/Mod.manifest",
