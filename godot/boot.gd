@@ -38,6 +38,8 @@ class RUNNER:
 	var fetcher_icon_path : String = fetcher_store + "icons/"
 	var fetcher_zip_path : String = fetcher_store + "zips/"
 	
+	var changelogs_dir : String = directory_path + "changelogs/"
+	
 	var compiled_topic_file : String = fetcher_store + "compiled_topic_store.json"
 	var manifest_store_file : String = directory_path + "manifest_path_store.json"
 	
@@ -82,6 +84,9 @@ class RUNNER:
 		if not dir.dir_exists(fetcher_zip_path):
 			dir.make_dir_recursive(fetcher_zip_path)
 		
+		if not dir.dir_exists(changelogs_dir):
+			dir.make_dir_recursive(changelogs_dir)
+		
 		if not file.file_exists(compiled_topic_file):
 			file.open(compiled_topic_file,File.WRITE)
 			file.store_string("{}")
@@ -95,6 +100,7 @@ class RUNNER:
 		"HEVLIB_DRIVERS",
 	])
 	var all_mod_data : Dictionary = Dictionary()
+	var changelog_refs : Dictionary = Dictionary()
 	func fetch_mod_update_data():
 		file.open(manifest_store_file,File.READ)
 		all_mod_data = JSON.parse(file.get_as_text()).result
@@ -111,7 +117,12 @@ class RUNNER:
 			
 			var manifest_fetch : Array = yield(fetch_chunk(manifest_url),"completed")
 			if is_successful(manifest_fetch):
-				var new_ver_arr : PoolIntArray = get_version_from_manifest(manifest_fetch[3].get_string_from_utf8())
+				var manifest : Dictionary = parse_manifest(manifest_fetch[3].get_string_from_utf8())
+				var new_ver_arr : PoolIntArray = manifest.version
+				
+				var changelog_path : String = manifest.changelog_path
+				if changelog_path:
+					changelog_refs[mod_id] = changelog_path
 				
 				var zip_file_name : String = mod_data.get("file_name","file.zip")
 				
@@ -150,7 +161,8 @@ class RUNNER:
 						var tf : String = fn.get_file()
 						var this_filename : String = tf.to_lower()
 						if not do_update and this_filename.get_extension() == "manifest" and this_filename.begins_with("mod"):
-							var this_version : PoolIntArray = get_version_from_manifest(zip.read_file_as_string(fn))
+							var m2 : Dictionary = parse_manifest(zip.read_file_as_string(fn))
+							var this_version : PoolIntArray = m2.version
 							if cur_ver_arr != this_version and compare_version_arrays(cur_ver_arr,this_version):
 								do_update = true
 								op_ctr += 1
@@ -305,14 +317,17 @@ class RUNNER:
 		else:
 			return true
 	
-	func get_version_from_manifest(txt : String) -> PoolIntArray:
+	func parse_manifest(txt : String) -> Dictionary:
 		var manifest : ConfigFile = ConfigFile.new()
 		manifest.parse(txt)
-		var mname : String = manifest.get_value("mod_information","name","")
-		var mid : String = manifest.get_value("mod_information","id","")
-		if mname and mid:
-			mod_name_refs[mid] = mname
-		return PoolIntArray([int(manifest.get_value("version","version_major",0)),int(manifest.get_value("version","version_minor",0)),int(manifest.get_value("version","version_bugfix",0))])
+		var out : Dictionary = {
+			"name":manifest.get_value("mod_information","name",""),
+			"mod_id":manifest.get_value("mod_information","id",""),
+			"version":PoolIntArray([int(manifest.get_value("version","version_major",0)),int(manifest.get_value("version","version_minor",0)),int(manifest.get_value("version","version_bugfix",0))]),
+			"changelog_path":manifest.get_value("manifest_definitions","changelog_path","")
+		}
+		mod_name_refs[out.name] = out.mod_id
+		return out
 	
 	static func compare_versions(primary_major : int,primary_minor : int,primary_bugfix : int, compare_major : int, compare_minor : int, compare_bugfix : int,invert : bool = false) -> bool:
 		if invert:
@@ -463,6 +478,8 @@ class RUNNER:
 		data["readme"] = desc
 		return data
 	
+	var download_zip : Reference = zip_lib.new()
+	
 	func download_chunk(url : String, file_path : String,alt_paths : PoolStringArray = PoolStringArray(),mod_id : String = ""):
 		var fn : String = file_path.get_file()
 		print("Downloading ",fn)
@@ -481,7 +498,51 @@ class RUNNER:
 			file.open(file_path,File.READ)
 			all_mod_data[mod_id]["size"] = file.get_len()
 			file.close()
+			all_mod_data[mod_id]["changelog_url"] = ""
+			if mod_id in changelog_refs.keys():
+				download_zip.open_read(file_path)
+				var list : PoolStringArray = download_zip.list_files()
+				for fr in list:
+					var this_filename : String = fr.get_file().to_lower()
+					if this_filename.get_extension() == "manifest" and this_filename.begins_with("mod"):
+						file.open(changelogs_dir + mod_id + ".json",File.WRITE)
+						file.store_string(var2str(parse_changelogs(download_zip.read_file_as_string(fr.get_base_dir().plus_file(changelog_refs[mod_id])).replace("\r",""))))
+						file.close()
+						print("Writing latest changelogs for mod ", mod_id)
+						break
+				download_zip.close()
 		http.queue_free()
+	
+	static func parse_changelogs(text : String):
+		var cv : Dictionary = Dictionary()
+		var ctr : int = 0
+		var lastVer : String = ""
+		for line in text.split("\n"):
+			var noedge : String = line.strip_edges()
+			if noedge.begins_with(";"):
+				continue
+			if noedge.begins_with("[") and noedge.ends_with("]"):
+				if ctr > 4:
+					break
+				var version : String = noedge.substr(1,noedge.length() - 2)
+				if not version in cv:
+					lastVer = version
+					cv[version] = Dictionary()
+				else:
+					lastVer = ""
+				ctr += 1
+				continue
+			if lastVer and noedge:
+				var index : String = noedge.split("=")[0]
+				var entry : String = noedge.substr(index.length() + 1)
+				if entry.begins_with("\""):
+					entry = entry.substr(1)
+					if entry.ends_with("\""):
+						entry = entry.substr(0,entry.length() - 1)
+				cv[lastVer][index] = entry
+		
+		
+		return cv
 	
 	func fetch_chunk(url : String):
 		print("Fetching ",url)
