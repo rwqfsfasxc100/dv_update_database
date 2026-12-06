@@ -432,6 +432,7 @@
 			"header_data": {
 				"MOD_ID": "hev.LIBRARY.AchievementIcons",
 				"MOD_NAME": "HevLib Achievement Icons",
+				"MOD_ICON": "https://github.com/rwqfsfasxc100/HevLib-Achievement-Icons/raw/refs/heads/main/icon.stex",
 				"AUTHOR": "__hev"
 			},
 			"readme": "\n[center][b]HevLib Achievement Icons[/b][/center]\n\nLibrary extension for HevLib that provides the game's achievement icons for all systems that require use of them.\n"
