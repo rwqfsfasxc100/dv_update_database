@@ -312,10 +312,7 @@ class RUNNER:
 		return dictionary
 	
 	static func checkIfAcceptable(n : Dictionary):
-		if n["draft"]:
-			return false
-		else:
-			return true
+		return not n["draft"]
 	
 	func parse_manifest(txt : String) -> Dictionary:
 		var manifest : ConfigFile = ConfigFile.new()
@@ -398,7 +395,6 @@ class RUNNER:
 		file.open(compiled_topic_file,File.WRITE)
 		file.store_string(JSON.print(current_topic_data,"\t"))
 		file.close()
-		
 	
 	signal mod_details_finished()
 	
@@ -508,6 +504,7 @@ class RUNNER:
 						file.open(changelogs_dir + mod_id + ".json",File.WRITE)
 						file.store_string(var2str(parse_changelogs(download_zip.read_file_as_string(fr.get_base_dir().plus_file(changelog_refs[mod_id])).replace("\r",""))))
 						file.close()
+						all_mod_data[mod_id]["changelog_url"] = "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/%s.json" % mod_id
 						print("Writing latest changelogs for mod ", mod_id)
 						break
 				download_zip.close()
