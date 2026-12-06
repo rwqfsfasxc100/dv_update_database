@@ -1,0 +1,23 @@
+{
+"1.1.1": {
+"1": "* Re-added changelog spacing config",
+"2": "* Removed old language data from manifest",
+"3": "* Updated the clear ignored updates option to make use of the pointers node"
+},
+"1.1.2": {
+"1": "* Updated credits",
+"2": "* Added licensing"
+},
+"1.2.0": {
+"1": "* Moved title screen update notifications to HevLib",
+"2": "* Removed a number of unused icon images"
+},
+"1.2.1": {
+"1": "* Re-added icon png due to it causing the db updater script to crash"
+},
+"1.2.2": {
+"1": "* Updated to support the new achievement menu fully",
+"1.1": "* As a result, HL Achievement Icons is now a soft requirement.",
+"1.2": "* Fallbacks exist in case it is not installed"
+}
+}

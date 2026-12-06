@@ -1,0 +1,15 @@
+{
+"0.1.0": {
+"1": "* Initial release"
+},
+"0.2.0": {
+"1": "* Gracious Distrust",
+"2": "* Add new graviseismic reconnaissance craft",
+"3": "* Rename 'MAD Cernunnos II (GRUN ver.)' to 'G.R. Cernunnos-Libre'",
+"4": "* Fix missing jingle and boot logo from Cernunnos-Libre",
+"5": "* Add UA localization"
+},
+"0.2.1": {
+"1": "* Fix new drone not being enabled in HUDs"
+}
+}
