@@ -11,7 +11,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.IndustriesOfEnceladus/2.11.4/IndustriesOfEnceladusRewrite.zip",
 		"name": "IndustriesOfEnceladusRewrite",
 		"display": "IndustriesOfEnceladusRewrite (hev.IndustriesOfEnceladus)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.IndustriesOfEnceladus.json"
 	},
 	"hev.LIBRARY": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib/main/Mod.manifest",
@@ -25,7 +25,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.LIBRARY/1.18.14/HevLib.zip",
 		"name": "HevLib",
 		"display": "HevLib (hev.LIBRARY)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.LIBRARY.json"
 	},
 	"wt.ShipTransponder": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/ShipTransponder/refs/heads/main/Mod.manifest",
@@ -39,7 +39,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.ShipTransponder/0.4.3/ShipTransponder.zip",
 		"name": "ShipTransponder",
 		"display": "ShipTransponder (wt.ShipTransponder)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.ShipTransponder.json"
 	},
 	"wt.MoveXenonSlider": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/MoveXenonSlider/main/Mod.manifest",
@@ -67,7 +67,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.ModMenu2/1.2.2/ModMenu2.zip",
 		"name": "ModMenu2",
 		"display": "ModMenu2 (hev.ModMenu2)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.ModMenu2.json"
 	},
 	"jcaleb.AftermarketHuds": {
 		"manifest_url": "https://raw.githubusercontent.com/JCalebBR/AftermarketHuds/refs/heads/main/Mod.manifest",
@@ -81,7 +81,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/jcaleb.AftermarketHuds/0.2.1/AftermarketHuds.zip",
 		"name": "AftermarketHuds",
 		"display": "AftermarketHuds (jcaleb.AftermarketHuds)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/jcaleb.AftermarketHuds.json"
 	},
 	"hev.VelocityPlus": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/VelocityPlus/main/Mod.manifest",
@@ -95,7 +95,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.VelocityPlus/1.8.5/VelocityPlus.zip",
 		"name": "VelocityPlus",
 		"display": "VelocityPlus (hev.VelocityPlus)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.VelocityPlus.json"
 	},
 	"wt.RGBLasers": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/RGB-Lasers/refs/heads/main/Mod.manifest",
@@ -109,7 +109,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.RGBLasers/2.2.0/RGB-Lasers.zip",
 		"name": "RGB-Lasers",
 		"display": "RGB-Lasers (wt.RGBLasers)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.RGBLasers.json"
 	},
 	"wt.funnel_titan": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/FunnelTitan/main/Mod.manifest",
@@ -123,7 +123,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.funnel_titan/0.2.0/FunnelTitan.zip",
 		"name": "FunnelTitan",
 		"display": "FunnelTitan (wt.funnel_titan)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.funnel_titan.json"
 	},
 	"hev.FullMineralNames": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/FullMineralNames/refs/heads/main/Mod.manifest",
@@ -137,7 +137,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.FullMineralNames/1.2.1/FullMineralNames.zip",
 		"name": "FullMineralNames",
 		"display": "FullMineralNames (hev.FullMineralNames)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.FullMineralNames.json"
 	},
 	"wt.MoarRadars": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/Moar-RADARs/refs/heads/main/Mod.manifest",
@@ -151,7 +151,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.MoarRadars/2.1.1/MoarRADARs.zip",
 		"name": "MoarRADARs",
 		"display": "MoarRADARs (wt.MoarRadars)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.MoarRadars.json"
 	},
 	"wt.SandevistanAdrenaline": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/SandevistanAdrenaline/main/Mod.manifest",
@@ -165,7 +165,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.SandevistanAdrenaline/0.3.0/SandevistanAdrenaline.zip",
 		"name": "SandevistanAdrenaline",
 		"display": "SandevistanAdrenaline (wt.SandevistanAdrenaline)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.SandevistanAdrenaline.json"
 	},
 	"hev.DerelictDelights": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/Abandoned-Technologies/1.0.0/Mod.manifest",
@@ -179,7 +179,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.DerelictDelights/3.2.1/AbandonedTechnologies.zip",
 		"name": "AbandonedTechnologies",
 		"display": "AbandonedTechnologies (hev.DerelictDelights)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.DerelictDelights.json"
 	},
 	"hev.MoreMinerals": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/Hevs-More-Minerals/main/Mod.manifest",
@@ -193,7 +193,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.MoreMinerals/1.6.0/Hevs-More-Minerals.zip",
 		"name": "Hevs-More-Minerals",
 		"display": "Hevs-More-Minerals (hev.MoreMinerals)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.MoreMinerals.json"
 	},
 	"wt.mimic_gun": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/MimicGun/main/Mod.manifest",
@@ -207,7 +207,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.mimic_gun/0.1.0/MimicGun.zip",
 		"name": "MimicGun",
 		"display": "MimicGun (wt.mimic_gun)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.mimic_gun.json"
 	},
 	"hev.FoxyJumpscare": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/1-in-10-000-chance-for-withered-foxy-jumpscare-every-second/main/Mod.manifest",
@@ -221,7 +221,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.FoxyJumpscare/1.0.4/1-in-10-000-chance-for-withered-foxy-jumpscare-every-second.zip",
 		"name": "1-in-10-000-chance-for-withered-foxy-jumpscare-every-second",
 		"display": "1-in-10-000-chance-for-withered-foxy-jumpscare-every-second (hev.FoxyJumpscare)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.FoxyJumpscare.json"
 	},
 	"wt.toggle_drone": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/ToggleDrone/main/Mod.manifest",
@@ -235,7 +235,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.toggle_drone/1.1.4/ToggleDrone.zip",
 		"name": "ToggleDrone",
 		"display": "ToggleDrone (wt.toggle_drone)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.toggle_drone.json"
 	},
 	"wt.GravityTools": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/GravityTools/refs/heads/main/Mod.manifest",
@@ -249,7 +249,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.GravityTools/0.3.0/GravityTools.zip",
 		"name": "GravityTools",
 		"display": "GravityTools (wt.GravityTools)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.GravityTools.json"
 	},
 	"wt.UwUify": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/UwUify/main/Mod.manifest",
@@ -263,7 +263,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.UwUify/0.4.0/UwUify.zip",
 		"name": "UwUify",
 		"display": "UwUify (wt.UwUify)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.UwUify.json"
 	},
 	"wt.EMPSynchro": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/EMPSynchro/refs/heads/main/Mod.manifest",
@@ -277,7 +277,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.EMPSynchro/0.2.0/EMPSynchro.zip",
 		"name": "EMPSynchro",
 		"display": "EMPSynchro (wt.EMPSynchro)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.EMPSynchro.json"
 	},
 	"wt.EIME_M": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/EIME_M/refs/heads/main/Mod.manifest",
@@ -291,7 +291,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.EIME_M/0.5.0/EIME_M.zip",
 		"name": "EIME_M",
 		"display": "EIME_M (wt.EIME_M)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.EIME_M.json"
 	},
 	"wt.TreasurePlanet-TorpedoBoat": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/TreasurePlanet-TorpedoBoat/refs/heads/main/Mod.manifest",
@@ -305,7 +305,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.TreasurePlanet-TorpedoBoat/0.3.0/TreasurePlanet-TorpedoBoat.zip",
 		"name": "TreasurePlanet-TorpedoBoat",
 		"display": "TreasurePlanet-TorpedoBoat (wt.TreasurePlanet-TorpedoBoat)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.TreasurePlanet-TorpedoBoat.json"
 	},
 	"hev.LIBRARY.font_pack_1": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib-Language-Font-Pack-1/refs/heads/main/Mod.manifest",
@@ -347,7 +347,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.DVHudHueMod/2.0.0/DVHudHueMod.zip",
 		"name": "DVHudHueMod",
 		"display": "DVHudHueMod (wt.DVHudHueMod)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.DVHudHueMod.json"
 	},
 	"hev.DifficultyTweaker": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/DifficultyTweaker/refs/heads/main/Mod.manifest",
@@ -361,7 +361,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.DifficultyTweaker/1.0.1/DifficultyTweaker.zip",
 		"name": "DifficultyTweaker",
 		"display": "DifficultyTweaker (hev.DifficultyTweaker)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.DifficultyTweaker.json"
 	},
 	"wt.AutopilotComfortToggle": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/AutopilotComfortToggle/main/Mod.manifest",
@@ -375,7 +375,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.AutopilotComfortToggle/1.0.0/AutopilotComfortToggle.zip",
 		"name": "AutopilotComfortToggle",
 		"display": "AutopilotComfortToggle (wt.AutopilotComfortToggle)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.AutopilotComfortToggle.json"
 	},
 	"wt.RapidSynchro": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/RapidSynchro/refs/heads/main/Mod.manifest",
@@ -389,7 +389,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.RapidSynchro/1.2.1/RapidSynchro.zip",
 		"name": "RapidSynchro",
 		"display": "RapidSynchro (wt.RapidSynchro)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.RapidSynchro.json"
 	},
 	"paradoxedge.thrusters": {
 		"manifest_url": "https://raw.githubusercontent.com/Paradox-Edge/P-T_Pack/refs/heads/main/Mod.manifest",
@@ -417,7 +417,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/ophidium.PremiumAutopilots/1.2.1/FullMineralNames.zip",
 		"name": "FullMineralNames",
 		"display": "FullMineralNames (ophidium.PremiumAutopilots)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/ophidium.PremiumAutopilots.json"
 	},
 	"hev.RockPersist": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/PersistentFracturing/refs/heads/main/Mod.manifest",
@@ -431,7 +431,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.RockPersist/1.0.2/PersistentFracturing.zip",
 		"name": "PersistentFracturing",
 		"display": "PersistentFracturing (hev.RockPersist)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.RockPersist.json"
 	},
 	"wt.SkinSelector": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/SkinSelector/refs/heads/main/Mod.manifest",
@@ -445,7 +445,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.SkinSelector/1.0.0/SkinSelector.zip",
 		"name": "SkinSelector",
 		"display": "SkinSelector (wt.SkinSelector)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.SkinSelector.json"
 	},
 	"hev.ImprobabilityDrive": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/InfiniteImprobabilityDrive/refs/heads/main/Mod.manifest",
