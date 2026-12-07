@@ -480,14 +480,14 @@
 		"github_url": "https://github.com/rwqfsfasxc100/EfficientSensorDisplays",
 		"major": 1,
 		"minor": 0,
-		"bugfix": 0,
+		"bugfix": 1,
 		"file_name": "EfficientSensorDisplays.zip",
 		"sha256": "4dcfbb505c44b3ab9e0b74a6e264874d97f56f937cf12bcf131532227653a702",
 		"size": 55995,
-		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.FastSensors/1.0.0/EfficientSensorDisplays.zip",
+		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.FastSensors/1.0.1/EfficientSensorDisplays.zip",
 		"name": "EfficientSensorDisplays",
 		"display": "EfficientSensorDisplays (hev.FastSensors)",
-		"changelog_url": ""
+		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.FastSensors.json"
 	},
 	"hev.LIBRARY.AchievementIcons": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib-Achievement-Icons/refs/heads/main/Mod.manifest",
