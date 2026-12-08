@@ -1,2 +1,8 @@
 {
+"1.0.0": {
+"1": "* Initial release"
+},
+"1.0.1": {
+"1": "* Reordered thread calling to prevent issues with an unlocked mutex on the Ship"
+}
 }

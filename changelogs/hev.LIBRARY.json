@@ -1,8 +1,4 @@
 {
-"1.18.10": {
-"1": "* Fixed issue with missing dependancies attempting to fetch mod information that isn't available.",
-"2": "* Update data is now cached to file for cases where using it would be useful."
-},
 "1.18.11": {
 "1": "* Mod dependency list now shows the mod's name if it has an entry and file name in UpdateDB",
 "2": "* Removed extra newline in conflict/dependency list texts",
@@ -82,5 +78,45 @@
 "2": "* Dev submenu now requires DVTools to be installed to prevent a rare issue with some release build combinations",
 "3": "* Updated missing dependency display to use its proper name if said mod uses UpdateDB",
 "4": "* Fixed infinite redraw loop with mod menu entries"
+},
+"1.18.15": {
+"1": "* Added changelog button to the updates menu.",
+"1.1": "* Shows the 5 latest changelogs of the given mod.",
+"1.2": "* Only visible for mods that have a changelog entry in the UpdateDB repo.",
+"2": "* Fixed issue with the update notifier menu moving keyboard/joycon focus away if the recheck timer finished while mod menu or the update menu was open.",
+"3": "* Reworked DLL Remapping code",
+"3.1": "* Phased out all GDScript zip writing",
+"3.1.1": "* Processing of `DLL_MAPPER.gd` entries now use a PCKPacker method of adding files.",
+"3.1.2": "* This lets gdnlib files be reloaded much earlier, and permits MINIZ to be ran for all subsequent zip read/write operations performed by the modmain script.",
+"3.2": "* Library file read/write operations to the `hevlib_dll_store/` directory is now limited to just the library for your operating system (if one exists)",
+"3.2.1": "* This should increase performance by a relatively significant amount, especially for large libraries such as Discord RPC",
+"3.3": "* A hash of loaded library files is stored to a cache so libraries already on disk won't need to be copied on every boot.",
+"3.4": "* This change brings about various other boot performance and memory improvements by the removal of the old GDScript zip writing tool.",
+"4": "* Added batch file addition methods to the MINIZ implementation:",
+"4.1": "* All methods the following format for their data input, adjusted to each input type: `{<filepath in zip> : <file content>, ...}`",
+"4.2": "* `add_files` -> Adds files from disk to the zip. Use the `res://`, `user://`, or OS file path for the content.",
+"4.3": "* `add_files_from_bytes` -> Adds files in the form of PoolByteArrays.",
+"4.4": "* `add_files_from_strings` -> Adds files in the form of strings.",
+"5": "* Started introducing zip compiling.",
+"5.1": "* When enabled, this is performed once during either first boot or during any instance where a mod zip is precached.",
+"5.2": "* This offers roughly a 20% performance boost to loading a script over plain text scripts.",
+"5.3": "* Any mods added after enabling this change will be automatically updated with compiled scripts.",
+"5.4": "* Current limitations:",
+"5.4.1": "* Restricted to text-based scripts for the time being due to the lack of resource tokenizers.",
+"5.4.2": "* Currently does not touch the drivers directory. This is due to a crash with the `REPLACE_TRANSLATIONS.gd` driver I'm yet to even trace.",
+"5.4.3": "* This is a semi-destructive action. Disabling compilation will only affect future mods, and will not automatically reverse this action.",
+"5.4.3.1": "* All scripts remain intact, however are never touched due to the presence of remap files, which alter where `ResourceLoader` loads files from.",
+"5.5": "* Is disabled by default for developers, as not all archival programs support ad-hoc deletion of files.",
+"6": "* `FileAccess`.`__precache_mod_file` now yields",
+"6.1": "* This is to take into account any zip compiling being performed.",
+"6.2": "* The following code blurb can be used to easily check: `if state is GDScriptFunctionState:  yield(state,\"completed\")`",
+"6.3": "* It is recommended that anyone looking to use this for adding or updating mods should have this change taken into account if calling ut needs to finish before performing similar operations.",
+"7": "* Updated Tokenizer",
+"7.1": "* Added `compile_bytecode` boolean parameter to `__decast_source`. If set, would instead output bytecode rather than source. Defaults to `false`",
+"7.2": "* `__decast_source` now outputs a UTF-8 formatted PoolByteArray rather than raw source when not compiling to bytecode.",
+"7.3": "* Added `compress_extra_newlines` boolean to `__source_to_tokens`. This strips any sequential newlines, and only keeps those that are needed for indentation. Defaults to false.",
+"7.3.1": "* However, the tokenization used for `__decast_source` always uses this.",
+"7.4": "* Tokenizer is now a hardcoded class for `DLL_MAPPER.gd` processing.",
+"7.5": "* Fixed issue where a match case variable declaration would have its semicolon removed by `__decast_source`"
 }
 }
