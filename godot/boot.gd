@@ -605,8 +605,8 @@ class RUNNER:
 		lib.set_config_file(lib_config)
 		
 		var nt : NativeScript = NativeScript.new()
-		nt.set_class_name("MinizGodot")
-		nt.resource_name = "MinizGodot"
+		nt.set_class_name("MINIZ")
+		nt.resource_name = "MINIZ"
 		nt.set_library(lib)
 		
 		return nt
