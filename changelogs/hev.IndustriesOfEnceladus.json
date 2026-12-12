@@ -1,9 +1,4 @@
 {
-"2.11.1": {
-"1": "* Increased the minimum operating temperature of the Tsukuyomi-class Frigate, which should make it able to produce slightly more power when above 3000 Kelvin",
-"2": "* Reduced the ignition power and the mass of the Pin-M200 torch by 100 MW and 4,000 kg respectively.",
-"3": "* Rebalanced a large number of equipment to use an adjusted price better suited to their usability."
-},
 "2.11.2": {
 "1": "* Updated the ATE-CLAW's hull shader path."
 },
@@ -23,5 +18,9 @@
 "3.1": "* This should make the loading of ships much faster as ships will now only add a bay accessory or IoE MPU if it was actually installed.",
 "3.2": "* Large ship lists (dealership, fleet, etc.) are now significantly faster as a result, and heavily improves loading of larger saves.",
 "4": "* Updated `LOAD_RESOURCES.gd` to use modern optimizations"
+},
+"2.11.6": {
+"1": "* Added proper capability locks to accessory and MPU ship config requirements",
+"2": "* Fixed typos with config requirement system names"
 }
 }
