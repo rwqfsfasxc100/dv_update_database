@@ -1,14 +1,4 @@
 {
-"2.11.0": {
-"1": "* Rebalanced several of the ship internal modifier systems:",
-"1.1": "* HULL VATS: All vats that reduce a storage by a percentage now only start reducing capacity when at or above 50% utilization, compared to the previous mark at 33% utilization.",
-"1.2": "* MINERAL EXPANSION MODULES: Increased the mass of the E-Prime Hold Rejoin and Conlido freightReady Hoppers",
-"1.3": "* AMORPHIC -> DIVIDED CONVERSION KITS: Given a slight morale boost",
-"1.4": "* DIVIDED -> AMORPHIC CONVERSION KITS: Any units not using the Bender ratio will now get an increase or decrease to ammunition & drone capacities depending on whichever side of the ratio it sits.",
-"2": "* KX37-RAM now uses the appropriate bender ratio for it's processed storage hold, decreasing it to 28,000 from 37,500",
-"3": "* Organized ship sprites into a subdirectory",
-"4": "* Optimized bay accessory processing"
-},
 "2.11.1": {
 "1": "* Increased the minimum operating temperature of the Tsukuyomi-class Frigate, which should make it able to produce slightly more power when above 3000 Kelvin",
 "2": "* Reduced the ignition power and the mass of the Pin-M200 torch by 100 MW and 4,000 kg respectively.",
@@ -24,5 +14,14 @@
 "1": "* Fixed typo that caused preprocessors to only be able to process ore chunks with 100% water content.",
 "2": "* Lowered maximum ceiling of preprocessor minimum purity to 85%. This should not happen with the current preprocessor tuning options, but may be used for future units.",
 "3": "* Removed old changelogs to reduce file size"
+},
+"2.11.5": {
+"1": "* Improved middle RCS placement of the OCK Peeper",
+"1.1": "* This should give it the ability to strafe when using fixed RCS or an autopilot without FBW enabled.",
+"2": "* Improved efficiency of the `hold` sensor.",
+"3": "* Updated `NODE_DEFINITIONS.gd` to use the new `needs_config` feature.",
+"3.1": "* This should make the loading of ships much faster as ships will now only add a bay accessory or IoE MPU if it was actually installed.",
+"3.2": "* Large ship lists (dealership, fleet, etc.) are now significantly faster as a result, and heavily improves loading of larger saves.",
+"4": "* Updated `LOAD_RESOURCES.gd` to use modern optimizations"
 }
 }
