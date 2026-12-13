@@ -18,8 +18,6 @@ class RUNNER:
 	# Cannot exceed 100, no point going lower except for testing
 	const page_size = 100
 	
-	
-	
 	var tree : SceneTree = null
 	
 	func _init(t : SceneTree) -> void:
@@ -41,7 +39,7 @@ class RUNNER:
 	var changelogs_dir : String = directory_path + "changelogs/"
 	
 	var compiled_topic_file : String = fetcher_store + "compiled_topic_store.json"
-	var manifest_store_file : String = directory_path + "manifest_path_store.json"
+	var manifest_store_file : String = directory_path + "zip_data.json"
 	
 	var header_arr : PoolStringArray = PoolStringArray()
 	
@@ -137,18 +135,15 @@ class RUNNER:
 				
 				var cur_ver_arr : PoolIntArray = PoolIntArray([curver_major,curver_minor,curver_bugfix])
 				
-				var latest_zip_dir : String = zip_dir + oldver + "/"
-				var latest_zip_file : String = latest_zip_dir + zip_file_name
+				var latest_zip_file : String = zip_dir + zip_file_name
 				
 				var do_update : bool = false
 				
 				if not dir.dir_exists(zip_dir):
+					dir.make_dir_recursive(zip_dir)
 					printerr("mod zip store doesn't exist, ensuring update: ",zip_dir)
 					do_update = true
 				elif cur_ver_arr != new_ver_arr and compare_version_arrays(new_ver_arr,cur_ver_arr):
-					do_update = true
-				elif not dir.dir_exists(latest_zip_dir):
-					printerr("mod version store doesn't exist, ensuring update: ",latest_zip_dir)
 					do_update = true
 				elif not file.file_exists(latest_zip_file):
 					printerr("mod version file doesn't exist, ensuring update: ",latest_zip_file)
@@ -196,12 +191,9 @@ class RUNNER:
 								if download_url:
 									break
 						if download_url:
-							var this_zip_dir : String = zip_dir + newver + "/"
-							if not dir.dir_exists(this_zip_dir):
-								dir.make_dir_recursive(this_zip_dir)
 							var zipname : String = download_url.get_file()
 							mod_data["file_name"] = zipname
-							var zip_file : String = this_zip_dir + zipname
+							var zip_file : String = zip_dir + zipname
 							print("downloading mod zip from %s to %s " % [download_url,zip_file])
 							var additional : PoolStringArray = PoolStringArray()
 							if mod_id in github_keys:
@@ -213,7 +205,7 @@ class RUNNER:
 				kill("failed to fetch manifest " + manifest_url)
 			
 			var thisZipfileName : String = mod_data["file_name"]
-			mod_data["download_url"] = "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/%s/%s/%s" % [mod_id,ver_string_format % [mod_data.get("major",0),mod_data.get("minor",0),mod_data.get("bugfix",0)],thisZipfileName]
+			mod_data["download_url"] = "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/%s/%s" % [mod_id,thisZipfileName]
 			var mod_name : String = TranslationServer.translate(mod_name_refs.get(mod_id,thisZipfileName.get_basename()))
 			mod_data["name"] = mod_name
 			mod_data["display"] = "%s (%s)" % [mod_name,mod_id]
