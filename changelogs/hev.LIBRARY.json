@@ -1,10 +1,4 @@
 {
-"1.18.14": {
-"1": "* Update handler script now uses the mod name & zip url now stored in the UpdateDB cache",
-"2": "* Dev submenu now requires DVTools to be installed to prevent a rare issue with some release build combinations",
-"3": "* Updated missing dependency display to use its proper name if said mod uses UpdateDB",
-"4": "* Fixed infinite redraw loop with mod menu entries"
-},
 "1.18.15": {
 "1": "* Added changelog button to the updates menu.",
 "1.1": "* Shows the 5 latest changelogs of the given mod.",
@@ -95,5 +89,10 @@
 "7": "* Achievements menu now only rebuilds when the modmenu is opened and doubled the delay between the construction of achievement and stat entries",
 "8": "* Achievements menu button now uses the proper tooltip",
 "9": "* Updates now use UpdateDB's unified mod download rather than a per-version basis."
+},
+"1.18.19": {
+"1": "* Fixed an issue that could occasionally cause a crash when an error with some of the updatet code was incorrectly handled.",
+"2": "* All constants in the pointers script are now found at the base script's level.",
+"3": "* Byte mask constants are now defined with an enum declaration."
 }
 }
