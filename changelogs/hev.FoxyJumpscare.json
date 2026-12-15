@@ -1,0 +1,20 @@
+{
+"1.0.0": {
+"1": "* Initial release"
+},
+"1.0.1": {
+"1": "* Fixed several issues that could cause audio playback to not stop"
+},
+"1.0.2": {
+"1": "* Updated config fetching to use more modern and efficient methods.",
+"2": "* Added expected manifest path to ensure proper installation when installed alongside HevLib",
+"3": "* Updated ModMain `updateTL` function to newer standards",
+"4": "* Added licensing"
+},
+"1.0.3": {
+"1": "* Fixed filepath desync that caused the jumpscare nor its sound to ever play. This mod now works as intended."
+},
+"1.0.4": {
+"1": "* Fixed crash caused by a malformatted translation file"
+}
+}

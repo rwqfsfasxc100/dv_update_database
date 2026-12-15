@@ -1,0 +1,26 @@
+{
+"2.11.3": {
+"1": "* Fixed issue with equipment tagging caused by an old build of DVTools"
+},
+"2.11.4": {
+"1": "* Fixed typo that caused preprocessors to only be able to process ore chunks with 100% water content.",
+"2": "* Lowered maximum ceiling of preprocessor minimum purity to 85%. This should not happen with the current preprocessor tuning options, but may be used for future units.",
+"3": "* Removed old changelogs to reduce file size"
+},
+"2.11.5": {
+"1": "* Improved middle RCS placement of the OCK Peeper",
+"1.1": "* This should give it the ability to strafe when using fixed RCS or an autopilot without FBW enabled.",
+"2": "* Improved efficiency of the `hold` sensor.",
+"3": "* Updated `NODE_DEFINITIONS.gd` to use the new `needs_config` feature.",
+"3.1": "* This should make the loading of ships much faster as ships will now only add a bay accessory or IoE MPU if it was actually installed.",
+"3.2": "* Large ship lists (dealership, fleet, etc.) are now significantly faster as a result, and heavily improves loading of larger saves.",
+"4": "* Updated `LOAD_RESOURCES.gd` to use modern optimizations"
+},
+"2.11.6": {
+"1": "* Added proper capability locks to accessory and MPU ship config requirements",
+"2": "* Fixed typos with config requirement system names"
+},
+"2.11.7": {
+"1": "* Fixed cargo bay issues with the OCP-214-DD"
+}
+}

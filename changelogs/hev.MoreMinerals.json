@@ -1,0 +1,25 @@
+{
+"1.5.2": {
+"1": "* Fixed crash caused by toggling minerals for the processed storage node",
+"2": "* Fixed broken habitat trades",
+"3": "* Processed cargo toggles are now intuitive to use, with enabled meaning it stays on the ship"
+},
+"1.5.3": {
+"1": "* Fixed max cargo types value being overriden by the vanilla ore count",
+"2": "* Removed unused files"
+},
+"1.5.4": {
+"1": "* Added mod icon"
+},
+"1.5.5": {
+"1": "* Fixed a bug that caused any processed minerals stored in any containers or other vessels docked to a cradle to be unretrievable",
+"1.1": "* Trapped ores would be effectively unusable, making you unable to use them for printing consumables or selling to habitats"
+},
+"1.6.0": {
+"1": "* Converted into modlet",
+"2": "* Credits now use translation strings",
+"3": "* Now uses an expected manifest path to ensure correct installation",
+"4": "* Improved pointer fetching",
+"5": "* Added licensing"
+}
+}

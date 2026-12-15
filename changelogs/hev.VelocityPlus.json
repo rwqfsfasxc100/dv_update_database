@@ -1,0 +1,32 @@
+{
+"1.8.1": {
+"1": "* Added ability to change the sorting order when sorting crew.",
+"1.1": "* Defaults to descending.",
+"2": "* Added options to sort the hireable crew list.",
+"2.1": "* Compared to regular crew sort, is organized by Price -> Stats -> Occupation, and is listed ascending.",
+"3": "* Heavily optimized the loading of most scripts.",
+"3.1": "* Config updates are now all handled via subscriptions.",
+"3.2": "* Removed unnecessary references to the pointer script.",
+"3.3": "* Now only fetches the ConfigDriver class when loading to speed up connections.",
+"4": "* Increased minimum HevLib version to 1.17.8"
+},
+"1.8.2": {
+"1": "* Fixed typo that would invert the Hide Crew setting"
+},
+"1.8.3": {
+"1": "* Added ability to decide which starting ship is used.",
+"1.1": "* Works with both vanilla and ships added through ShipDriver",
+"1.2": "* Optionally can allow for unobtainable ships to be chosen",
+"1.2.1": "* WARNING: These ships aren't setup for player flight, and as a result they probably will only be a gimmick at best",
+"2": "* Fixed crash caused by the OMS display not providing a default for fetching a ship's MPU",
+"3": "* Fixed issue that prevented the station transfer speed multiplier from being applied"
+},
+"1.8.4": {
+"1": "* Fixed critical issue with the ShowReliabilty module that could cause a crash on certain configurations on release builds",
+"1.1": "* This was directly caused by a NodePath not being properly cast as a string when being split"
+},
+"1.8.5": {
+"1": "* Fixed issues caused by unobtainable ships being attempted to be removed from the starting ship selection despite never being added",
+"2": "* Fixed issue with variated broadcasts breaking SRO calls."
+}
+}
