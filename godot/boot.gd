@@ -20,6 +20,8 @@ class RUNNER:
 	
 	var tree : SceneTree = null
 	
+	var download_urls : Dictionary = Dictionary()
+	
 	func _init(t : SceneTree) -> void:
 		tree = t
 	
@@ -34,7 +36,6 @@ class RUNNER:
 	
 	var fetcher_store : String = directory_path + "github_fetcher_store/"
 	var fetcher_icon_path : String = fetcher_store + "icons/"
-	var fetcher_zip_path : String = fetcher_store + "zips/"
 	
 	var changelogs_dir : String = directory_path + "changelogs/"
 	
@@ -42,8 +43,6 @@ class RUNNER:
 	var manifest_store_file : String = directory_path + "zip_data.json"
 	
 	var header_arr : PoolStringArray = PoolStringArray()
-	
-	var mod_download_urls : Dictionary = Dictionary()
 	
 	var mod_name_refs : Dictionary = Dictionary()
 	
@@ -79,9 +78,6 @@ class RUNNER:
 		if not dir.dir_exists(fetcher_icon_path):
 			dir.make_dir_recursive(fetcher_icon_path)
 		
-		if not dir.dir_exists(fetcher_zip_path):
-			dir.make_dir_recursive(fetcher_zip_path)
-		
 		if not dir.dir_exists(changelogs_dir):
 			dir.make_dir_recursive(changelogs_dir)
 		
@@ -104,7 +100,7 @@ class RUNNER:
 		all_mod_data = JSON.parse(file.get_as_text()).result
 		file.close()
 		
-		var github_keys : PoolStringArray = PoolStringArray(mod_download_urls.keys())
+		var already_linked_mod_ids : PoolStringArray = PoolStringArray(download_urls.keys())
 		
 		for mod_id in all_mod_data.keys():
 			var mod_data : Dictionary = all_mod_data[mod_id]
@@ -192,20 +188,21 @@ class RUNNER:
 									break
 						if download_url:
 							var zipname : String = download_url.get_file()
+							if mod_id in already_linked_mod_ids:
+								zipname = download_urls[mod_id].get_file()
 							mod_data["file_name"] = zipname
 							var zip_file : String = zip_dir + zipname
 							print("downloading mod zip from %s to %s " % [download_url,zip_file])
-							var additional : PoolStringArray = PoolStringArray()
-							if mod_id in github_keys:
-								additional.append(mod_download_urls[mod_id])
-							download_chunk(download_url,zip_file,additional,mod_id)
+							download_chunk(download_url,zip_file,mod_id)
 					else:
 						kill("failed to fetch mod info for " + github_url)
 			else:
 				kill("failed to fetch manifest " + manifest_url)
 			
 			var thisZipfileName : String = mod_data["file_name"]
-			mod_data["download_url"] = "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/%s/%s" % [mod_id,thisZipfileName]
+			var zip_dl_url : String = "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/%s/%s" % [mod_id,thisZipfileName]
+			mod_data["download_url"] = zip_dl_url
+			download_urls[mod_id] = zip_dl_url
 			var mod_name : String = TranslationServer.translate(mod_name_refs.get(mod_id,thisZipfileName.get_basename()))
 			mod_data["name"] = mod_name
 			mod_data["display"] = "%s (%s)" % [mod_name,mod_id]
@@ -409,16 +406,9 @@ class RUNNER:
 					var custom_filename : String = formatted_details["header_data"].get("MOD_ZIP_NAME","")
 					
 					var zip_name : String = custom_filename if custom_filename else release_fetch.name
-					var zip_url : String = release_fetch.browser_download_url
 					
 					if not "AUTHOR" in formatted_details["header_data"]:
 						formatted_details["header_data"]["AUTHOR"] = entry_owner.get("login","")
-					
-					var zip_dir : String = fetcher_zip_path + mod_id + "/"
-					if not dir.dir_exists(zip_dir):
-						dir.make_dir_recursive(zip_dir)
-					
-					mod_download_urls[mod_id] = zip_dir + zip_name
 					
 					var avatar_url : String = entry_owner.get("avatar_url","")
 					
@@ -442,7 +432,9 @@ class RUNNER:
 						current_topic_data[mod_id]["icon_path"] = "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/github_fetcher_store/icons/" + mod_id + ".png"
 					else:
 						current_topic_data[mod_id]["icon_path"] = ""
-					current_topic_data[mod_id]["zip_filename"] = "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/github_fetcher_store/zips/" + mod_id + "/" + zip_name
+					var mod_zip_dl_url : String = "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/%s/%s" % [mod_id,zip_name]
+					current_topic_data[mod_id]["zip_filename"] = mod_zip_dl_url
+					download_urls[mod_id] = mod_zip_dl_url
 					print("Finished building topic for [",mod_id,"]")
 				else:
 					kill("Couldn't fetch latest release at: " + release_download)
@@ -468,7 +460,7 @@ class RUNNER:
 	
 	var download_zip : Reference = zip_lib.new()
 	
-	func download_chunk(url : String, file_path : String,alt_paths : PoolStringArray = PoolStringArray(),mod_id : String = ""):
+	func download_chunk(url : String, file_path : String, mod_id : String = ""):
 		var fn : String = file_path.get_file()
 		print("Downloading ",fn)
 		var http : HTTPRequest = HTTPRequest.new()
@@ -478,9 +470,6 @@ class RUNNER:
 		http.connect("tree_exited",self,"check_for_exit")
 		yield(http,"request_completed")
 		print("Finished downloading ",fn)
-		if alt_paths:
-			for i in alt_paths:
-				dir.copy(file_path,i)
 		if mod_id:
 			all_mod_data[mod_id]["sha256"] = file.get_sha256(file_path)
 			file.open(file_path,File.READ)
