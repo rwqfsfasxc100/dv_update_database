@@ -1,8 +1,4 @@
 {
-"1.18.17": {
-"1": "* Added `register_capability` (bool) to the `needs_config` for node registers.",
-"1.1": "* Used to define a config to register as if the equipment needs it (such as having the `capabilityLock` flag set for Equipment menu entries)"
-},
 "1.18.18": {
 "1": "* Cleaned up pointers script:",
 "1.1": "* Removed GitHub class. This legacy code has been removed due to effectively everything moving to UpdateDB-sourced downloads, and it overall being very messy code.",
@@ -39,5 +35,9 @@
 "3": "* Updated RPC documentation",
 "4": "* Updated external licenses",
 "5": "* Fixed issues with GitHub fetcher entries not finishing a yield after downloading."
+},
+"1.18.22": {
+"1": "* Fixed severe memory leak caused by async thread calls.",
+"2": "* Added extra validation checks when a thread is run."
 }
 }

@@ -4,5 +4,8 @@
 },
 "1.0.1": {
 "1": "* Reordered thread calling to prevent issues with an unlocked mutex on the Ship"
+},
+"1.1.0": {
+"1": "* Fixed several typos that prevented vanilla code from being disabled for some sensor types."
 }
 }
