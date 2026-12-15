@@ -193,7 +193,7 @@ class RUNNER:
 							mod_data["file_name"] = zipname
 							var zip_file : String = zip_dir + zipname
 							print("downloading mod zip from %s to %s " % [download_url,zip_file])
-							download_chunk(download_url,zip_file,mod_id)
+							download_chunk(download_url,zip_file,mod_id,false)
 					else:
 						kill("failed to fetch mod info for " + github_url)
 			else:
@@ -422,7 +422,7 @@ class RUNNER:
 					var icon_filepath : String = fetcher_icon_path + mod_id + ".png"
 					
 					if icon_url:
-						download_chunk(icon_url,icon_filepath)
+						download_chunk(icon_url,icon_filepath,"",true)
 					else:
 						icon_filepath = ""
 						printerr("ERROR: MISSING ICON FOR " + mod_id)
@@ -460,7 +460,7 @@ class RUNNER:
 	
 	var download_zip : Reference = zip_lib.new()
 	
-	func download_chunk(url : String, file_path : String, mod_id : String = ""):
+	func download_chunk(url : String, file_path : String, mod_id : String = "", is_image : bool = false):
 		var fn : String = file_path.get_file()
 		print("Downloading ",fn)
 		var http : HTTPRequest = HTTPRequest.new()
@@ -489,6 +489,8 @@ class RUNNER:
 						print("Writing latest changelogs for mod ", mod_id)
 						break
 				download_zip.close()
+		elif is_image:
+			load_png(file_path)
 		http.queue_free()
 	
 	static func parse_changelogs(text : String):
@@ -538,6 +540,40 @@ class RUNNER:
 		return error == OK and code >= HTTPClient.RESPONSE_OK and code < 298
 	
 	const topic_url = "https://api.github.com/search/repositories?q=topic:delta-v-rings-of-saturn&per_page=%d&page=%d"
+	
+	const STEX_HEADER = PoolByteArray([0x47, 0x44, 0x53, 0x54])
+	const PNG_HEADER = PoolByteArray([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])
+	const BMP_HEADER = PoolByteArray([0x42, 0x4D])
+	const JPG_HEADERS = [PoolByteArray([0xFF, 0xD8, 0xFF, 0xDB]),PoolByteArray([0xFF, 0xD8, 0xFF, 0xE0]),PoolByteArray([0xFF, 0xD8, 0xFF, 0xE1]),PoolByteArray([0xFF, 0xD8, 0xFF, 0xEE])]
+	const WEBP_HEADERS = [PoolByteArray([0x42, 0x49, 0x46, 0x46]),PoolByteArray([0x57, 0x45, 0x42, 0x50])]
+	
+	static func load_png(path : String,fallback : Image = null):
+		var file : File = File.new()
+		if not file.file_exists(path):
+			return
+		file.open(path, File.READ)
+		var header : PoolByteArray = file.get_buffer(12)
+		if header.subarray(0,7) == PNG_HEADER:
+			return
+		file.seek(0)
+		if header.subarray(0,3) == STEX_HEADER:
+			file.close()
+			var stex : StreamTexture = StreamTexture.new()
+			stex.load_path = path
+			var img : Image = stex.get_data()
+			img.save_png(path)
+		else:
+			var img : Image = Image.new()
+			var loaded : bool = false
+			if header.subarray(0,3) in JPG_HEADERS:
+				loaded = img.load_jpg_from_buffer(file.get_buffer(file.get_len())) == OK
+			elif header.subarray(0,1) == BMP_HEADER:
+				loaded = img.load_bmp_from_buffer(file.get_buffer(file.get_len())) == OK
+			elif header.subarray(0,3) == WEBP_HEADERS[0] and header.subarray(8,11) == WEBP_HEADERS[1]:
+				loaded = img.load_webp_from_buffer(file.get_buffer(file.get_len())) == OK
+			file.close()
+			if loaded:
+				img.save_png(path)
 	
 	func request_topic_pages():
 		for page_num in topic_ctr:
