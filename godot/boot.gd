@@ -484,7 +484,7 @@ class RUNNER:
 			var grab_changelogs : bool = mod_id in changelog_refs.keys()
 			download_zip.open_read(file_path)
 			var list : PoolStringArray = download_zip.list_files()
-			var crc32_map : Dictionary = download_zip.get_crc32_map(true)
+			var crc32_map : Dictionary = download_zip.get_crc32_map()
 			recursive_delete(crc32_table_dir + mod_id + "/")
 			for fr in list:
 				if grab_changelogs:
