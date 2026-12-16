@@ -495,7 +495,7 @@ class RUNNER:
 						break
 				var crc32_map : Dictionary = download_zip.get_crc32_map()
 				download_zip.close()
-				file.open(crc32_table_dir + mod_id,File.WRITE)
+				file.open(crc32_table_dir + mod_id + ".crc32map",File.WRITE)
 				file.store_buffer(var2bytes(crc32_map))
 				file.close()
 				mod_dict["crc32_map"] = "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/%s" % mod_id
