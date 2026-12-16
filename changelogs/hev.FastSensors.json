@@ -7,5 +7,9 @@
 },
 "1.1.0": {
 "1": "* Fixed several typos that prevented vanilla code from being disabled for some sensor types."
+},
+"1.1.1": {
+"1": "* Sensors now no longer attempt to query warning levels at the same time as another sensor",
+"2": "* Fixed an optimization attempt that prevented impact damage to the ship's computer from causing sensors to null out."
 }
 }
