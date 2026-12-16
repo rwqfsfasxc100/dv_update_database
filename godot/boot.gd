@@ -470,7 +470,7 @@ class RUNNER:
 		var http : HTTPRequest = HTTPRequest.new()
 		add_child(http)
 		http.download_file = file_path
-		http.request(url,header_arr)
+		http.request(url, header_arr)
 		http.connect("tree_exited",self,"check_for_exit")
 		yield(http,"request_completed")
 		print("Finished downloading ",fn)
@@ -481,10 +481,13 @@ class RUNNER:
 			mod_dict["size"] = file.get_len()
 			file.close()
 			mod_dict["changelog_url"] = ""
-			if mod_id in changelog_refs.keys():
-				download_zip.open_read(file_path)
-				var list : PoolStringArray = download_zip.list_files()
-				for fr in list:
+			var grab_changelogs : bool = mod_id in changelog_refs.keys()
+			download_zip.open_read(file_path)
+			var list : PoolStringArray = download_zip.list_files()
+			var crc32_map : Dictionary = download_zip.get_crc32_map()
+			recursive_delete(crc32_table_dir + mod_id + "/")
+			for fr in list:
+				if grab_changelogs:
 					var this_filename : String = fr.get_file().to_lower()
 					if this_filename.get_extension() == "manifest" and this_filename.begins_with("mod"):
 						file.open(changelogs_dir + mod_id + ".json",File.WRITE)
@@ -492,16 +495,74 @@ class RUNNER:
 						file.close()
 						mod_dict["changelog_url"] = "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/%s.json" % mod_id
 						print("Writing latest changelogs for mod ", mod_id)
-						break
-				var crc32_map : Dictionary = download_zip.get_crc32_map()
-				download_zip.close()
-				file.open(crc32_table_dir + mod_id + ".crc32map",File.WRITE)
-				file.store_buffer(var2bytes(crc32_map))
-				file.close()
-				mod_dict["crc32_map"] = "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/%s" % mod_id
+				make_hlz_ref_file(fr, download_zip.read_file(fr), crc32_map[fr], mod_id)
+			download_zip.close()
+			file.open(crc32_table_dir + mod_id + ".crc32map",File.WRITE)
+			file.store_buffer(var2bytes(crc32_map))
+			file.close()
+			mod_dict["crc32_map"] = "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/%s" % mod_id
 		elif is_image:
 			load_png(file_path)
 		http.queue_free()
+	
+	func recursive_delete(path : String):
+		if not dir.open(path) == OK:
+			return
+		if not path.ends_with("/"):
+			path += "/"
+		var filesForDeletion : PoolStringArray = PoolStringArray()
+		var foldersForDeletion : PoolStringArray = PoolStringArray()
+		for entry in PoolStringArray(fetch_folder_files(path)):
+			if entry.ends_with("/"):
+				foldersForDeletion.append(entry)
+			else:
+				filesForDeletion.append(entry)
+		for f in filesForDeletion:
+			dir.remove(f.split("/")[-1])
+		for folder in foldersForDeletion:
+			recursive_delete(folder)
+		dir.remove(path)
+	
+	func fetch_folder_files(folder : String) -> PoolStringArray:
+		var fileList : PoolStringArray = PoolStringArray()
+		if not folder.ends_with("/"):
+			folder += "/"
+		var directory : Directory = Directory.new()
+		if not directory.dir_exists(folder) or (directory.open(folder) + directory.list_dir_begin(true)):
+			return PoolStringArray()
+		while true:
+			var fileName : String = directory.get_next()
+			if not (fileName.ends_with("/") or fileName == "." or fileName == ".."):
+				if not fileName:
+					break
+				if directory.current_is_dir():
+					fileName += "/"
+				fileList.append(folder + fileName)
+		return fileList
+	
+	func make_hlz_ref_file(file_path : String, bytes : PoolByteArray, crc32 : int, mod_id : String):
+		var disk_file_path : String = crc32_table_dir + mod_id + "/" + file_path + ".hlz"
+		if file_path.ends_with("/"):
+			dir.make_dir_recursive(disk_file_path)
+			return
+		var salt : PoolByteArray = PoolByteArray([crc32 & 0xFF,(crc32 >> 8) & 0xFF,(crc32 >> 16) & 0xFF,(crc32 >> 24) & 0xFF])
+		salt.resize(67)
+		var pathlen : int = int(min(63,file_path.length()))
+		for i in pathlen:
+			salt[i + 4] = ord(file_path[i]) & 0xFF
+		for i in (63 - pathlen):
+			salt[pathlen + 4 + i] = 0
+		var stream : StreamPeerBuffer = StreamPeerBuffer.new()
+		stream.put_data(salt)
+		var toBytes : PoolByteArray = var2bytes(bytes)
+		stream.put_64(toBytes.size())
+		var forCmp : PoolByteArray = toBytes.compress(1)
+		stream.put_64(forCmp.size())
+		stream.put_data(forCmp)
+		dir.make_dir_recursive(disk_file_path.get_base_dir())
+		file.open(disk_file_path,File.WRITE)
+		file.store_buffer(stream.data_array)
+		file.close()
 	
 	static func parse_changelogs(text : String):
 		var cv : Dictionary = Dictionary()
