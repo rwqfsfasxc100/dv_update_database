@@ -56,7 +56,8 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.MoveXenonSlider/MoveXenonSlider.zip",
 		"name": "MoveXenonSlider",
 		"display": "MoveXenonSlider (wt.MoveXenonSlider)",
-		"changelog_url": ""
+		"changelog_url": "",
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.MoveXenonSlider"
 	},
 	"hev.ModMenu2": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/ModMenu2/main/Mod.manifest",
@@ -340,7 +341,8 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.LIBRARY.font_pack_1/HevLib.Language.Font.Pack.1.zip",
 		"name": "HevLib.Language.Font.Pack.1",
 		"display": "HevLib.Language.Font.Pack.1 (hev.LIBRARY.font_pack_1)",
-		"changelog_url": ""
+		"changelog_url": "",
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.LIBRARY.font_pack_1"
 	},
 	"hev.LIBRARY.discord_rpc": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib-Discord-RPC/refs/heads/main/mod.manifest",
@@ -354,7 +356,8 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.LIBRARY.discord_rpc/HevLib.Discord.RPC.zip",
 		"name": "HevLib.Discord.RPC",
 		"display": "HevLib.Discord.RPC (hev.LIBRARY.discord_rpc)",
-		"changelog_url": ""
+		"changelog_url": "",
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.LIBRARY.discord_rpc"
 	},
 	"wt.DVHudHueMod": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/DVHudHueMod/main/Mod.manifest",
@@ -428,7 +431,8 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/paradoxedge.thrusters/P-TPack.zip",
 		"name": "P-TPack",
 		"display": "P-TPack (paradoxedge.thrusters)",
-		"changelog_url": ""
+		"changelog_url": "",
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/paradoxedge.thrusters"
 	},
 	"ophidium.PremiumAutopilots": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/FullMineralNames/refs/heads/main/Mod.manifest",
@@ -487,7 +491,8 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.ImprobabilityDrive/InfiniteImprobabilityDrive.zip",
 		"name": "InfiniteImprobabilityDrive",
 		"display": "InfiniteImprobabilityDrive (hev.ImprobabilityDrive)",
-		"changelog_url": ""
+		"changelog_url": "",
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.ImprobabilityDrive"
 	},
 	"wt.EarthTourism": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/EarthTourism-Delta-V-Mod/main/Mod.manifest",
@@ -501,7 +506,8 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/wt.EarthTourism/EarthTourism.zip",
 		"name": "EarthTourism",
 		"display": "EarthTourism (wt.EarthTourism)",
-		"changelog_url": ""
+		"changelog_url": "",
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.EarthTourism"
 	},
 	"hev.FastSensors": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/EfficientSensorDisplays/refs/heads/main/Mod.manifest",
@@ -530,6 +536,7 @@
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.LIBRARY.AchievementIcons/HevLib.Achievement.Icons.zip",
 		"name": "HevLib.Achievement.Icons",
 		"display": "HevLib.Achievement.Icons (hev.LIBRARY.AchievementIcons)",
-		"changelog_url": ""
+		"changelog_url": "",
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.LIBRARY.AchievementIcons"
 	}
 }
