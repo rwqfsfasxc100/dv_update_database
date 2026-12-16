@@ -33,6 +33,7 @@ class RUNNER:
 	var directory_path : String = base_exe_path.get_base_dir() + "/"
 	
 	var zip_path : String = directory_path + "zip_store/"
+	var crc32_table_dir : String = directory_path + "crc32_maps/"
 	
 	var fetcher_store : String = directory_path + "github_fetcher_store/"
 	var fetcher_icon_path : String = fetcher_store + "icons/"
@@ -80,6 +81,9 @@ class RUNNER:
 		
 		if not dir.dir_exists(changelogs_dir):
 			dir.make_dir_recursive(changelogs_dir)
+		
+		if not dir.dir_exists(crc32_table_dir):
+			dir.make_dir_recursive(crc32_table_dir)
 		
 		if not file.file_exists(compiled_topic_file):
 			file.open(compiled_topic_file,File.WRITE)
@@ -471,11 +475,12 @@ class RUNNER:
 		yield(http,"request_completed")
 		print("Finished downloading ",fn)
 		if mod_id:
-			all_mod_data[mod_id]["sha256"] = file.get_sha256(file_path)
+			var mod_dict : Dictionary = all_mod_data[mod_id]
+			mod_dict["sha256"] = file.get_sha256(file_path)
 			file.open(file_path,File.READ)
-			all_mod_data[mod_id]["size"] = file.get_len()
+			mod_dict["size"] = file.get_len()
 			file.close()
-			all_mod_data[mod_id]["changelog_url"] = ""
+			mod_dict["changelog_url"] = ""
 			if mod_id in changelog_refs.keys():
 				download_zip.open_read(file_path)
 				var list : PoolStringArray = download_zip.list_files()
@@ -485,10 +490,15 @@ class RUNNER:
 						file.open(changelogs_dir + mod_id + ".json",File.WRITE)
 						file.store_string(var2str(parse_changelogs(download_zip.read_file_as_string(fr.get_base_dir().plus_file(changelog_refs[mod_id])).replace("\r",""))))
 						file.close()
-						all_mod_data[mod_id]["changelog_url"] = "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/%s.json" % mod_id
+						mod_dict["changelog_url"] = "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/%s.json" % mod_id
 						print("Writing latest changelogs for mod ", mod_id)
 						break
+				var crc32_map : Dictionary = download_zip.get_crc32_map()
 				download_zip.close()
+				file.open(crc32_table_dir + mod_id,File.WRITE)
+				file.store_buffer(var2bytes(crc32_map))
+				file.close()
+				mod_dict["crc32_map"] = "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/%s" % mod_id
 		elif is_image:
 			load_png(file_path)
 		http.queue_free()
