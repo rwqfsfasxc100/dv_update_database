@@ -345,7 +345,7 @@
 		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.LIBRARY.font_pack_1.crc32map"
 	},
 	"hev.LIBRARY.discord_rpc": {
-		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib-Discord-RPC/refs/heads/main/mod.manifest",
+		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib-Discord-RPC/refs/heads/main/Mod.manifest",
 		"github_url": "https://github.com/rwqfsfasxc100/HevLib-Discord-RPC",
 		"major": 1,
 		"minor": 0,
