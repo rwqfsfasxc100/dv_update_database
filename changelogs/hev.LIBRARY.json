@@ -1,9 +1,4 @@
 {
-"1.18.19": {
-"1": "* Fixed an issue that could occasionally cause a crash when an error with some of the updater code was incorrectly handled.",
-"2": "* All constants in the pointers script are now found at the base script's level.",
-"3": "* Byte mask constants are now defined with an enum declaration."
-},
 "1.18.20": {
 "1": "* Fixed EventDriver menu being partially off-screen",
 "2": "* EventDriver menu now uses a Popup object and is directly added to the ringspace canvas"
@@ -22,7 +17,6 @@
 "1.18.23": {
 "1": "* Added `ManifestV2`.`__match_lowercase_mod_path_to_zip`",
 "1.1": "* A case-insensitive equivalent to `ManifestV2`.`__match_mod_path_to_zip`",
-"1.2": "* Makes use with `ManifestV2`.`__match_mod_file_path_to_id` easier",
 "10": "* Reworked dll caching due to issues caused by using two different installations.",
 "11": "* The restart performed after copying updated mods is now ran considerably earlier, which should skip a lot of unnecessary loading.",
 "2": "* Added `ManifestV2`.`__match_mod_id_to_mod_path`",
@@ -49,6 +43,7 @@
 "8.3.4.3": "* `only_in_first` -> (PoolStringArray) paths of entries only found in the expected dictionary.",
 "8.3.4.4": "* `only_in_second` -> (PoolStringArray) paths of entries only found in the zip file.",
 "8.3.4.5": "* `different` -> (Dictionary) entries that are different between expected and the zip. Formatted as `{path : [<expected CRC32>, <zip CRC32>]}`",
+"8.3.5": "* Zip must be opened with the ability to perform READ operations.",
 "8.4": "* `compare_crc32_maps()`:",
 "8.4.1": "* Compares a CRC32 map against a second map.",
 "8.4.2": "* See `get_crc32_map()` and `compare_crc32_map()` for input and output formatting.",
@@ -57,5 +52,15 @@
 "8.4.5": "* Returns a dictionary containing comparison data with the same format as `compare_crc32_map()`",
 "9": "* Updates of large mods (>= 1 MB) will now only download the changed files and be patched directly rather than redownloading the entire zip every time.",
 "9.1": "* This should improve the time taken to download large mods or when on very slow networks."
+},
+"1.18.24": {
+"1": "* Updated geologist scroll container to use the omni-scroll handler to prevent issues with ships with a large number of mineral-facing equipment.",
+"2": "* Dive summary screen now uses omni-scroll.",
+"3": "* Removed `ring` parameter from `Events`.`__spawn_event` as it can be handled by the camera controller.",
+"4": "* Changed icon cache directory for the GitHub downloader menu to force a recache.",
+"5": "* Removed `ScrollWithKB` and `ScrollWithAnalogHorizontal` scroll helper scripts as they are redundant from the Omni-Scroll script.",
+"6": "* Cleaned up some code and started adding more comments",
+"7": "* Removed old theme icons from the procedural menus experiment.",
+"8": "* Improved efficiency of the ring map debug overlay."
 }
 }
