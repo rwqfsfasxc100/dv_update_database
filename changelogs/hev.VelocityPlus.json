@@ -1,8 +1,4 @@
 {
-"1.8.4": {
-"1": "* Fixed critical issue with the ShowReliabilty module that could cause a crash on certain configurations on release builds",
-"1.1": "* This was directly caused by a NodePath not being properly cast as a string when being split"
-},
 "1.8.5": {
 "1": "* Fixed issues caused by unobtainable ships being attempted to be removed from the starting ship selection despite never being added",
 "2": "* Fixed issue with variated broadcasts breaking SRO calls."
@@ -18,5 +14,8 @@
 },
 "1.8.8": {
 "1": "* Achievement modifications now no longer perform a complete override and permit Vanilla code to be run."
+},
+"1.8.9": {
+"1": "* Fixed Save Stats menu"
 }
 }
