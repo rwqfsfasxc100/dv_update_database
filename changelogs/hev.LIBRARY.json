@@ -1,8 +1,4 @@
 {
-"1.18.22": {
-"1": "* Fixed severe memory leak caused by async thread calls.",
-"2": "* Added extra validation checks when a thread is run."
-},
 "1.18.23": {
 "1": "* Added `ManifestV2`.`__match_lowercase_mod_path_to_zip`",
 "1.1": "* A case-insensitive equivalent to `ManifestV2`.`__match_mod_path_to_zip`",
@@ -83,5 +79,13 @@
 "1.3": "* Can be used for any playtime-based stat on a per-save basis, since this can be determined from the save's data directly.",
 "1.4": "* System can be any equipment or ship system name registered as playtime.",
 "2": "* Stats are now properly named when being stored for story flags"
+},
+"1.18.27": {
+"1": "* Fixed crash caused by manifest-less mods",
+"2": "* Removed accleration damage modifiers for the time being",
+"2.1": "* Due to the damage not being able to be directly modified, this relied on changing the persistant values that were used to measure acceleration over time, and as a result caused them to enter catastrophic spirals towards zero or infinity",
+"2.2": "* If a workaround is figured out, this may return",
+"3": "* Decluttered various helper scripts",
+"4": "* Cleaned up all game-facing MineralDriver code"
 }
 }
