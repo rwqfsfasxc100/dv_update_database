@@ -12,7 +12,8 @@
 		"name": "IndustriesOfEnceladusRewrite",
 		"display": "IndustriesOfEnceladusRewrite (hev.IndustriesOfEnceladus)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.IndustriesOfEnceladus.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.IndustriesOfEnceladus.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.IndustriesOfEnceladus.crc32map",
+		"script_hash": 4178116576
 	},
 	"hev.LIBRARY": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib/main/Mod.manifest",
@@ -27,7 +28,8 @@
 		"name": "HevLib",
 		"display": "HevLib (hev.LIBRARY)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.LIBRARY.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.LIBRARY.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.LIBRARY.crc32map",
+		"script_hash": 2189360595
 	},
 	"wt.ShipTransponder": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/ShipTransponder/refs/heads/main/Mod.manifest",
@@ -42,7 +44,8 @@
 		"name": "ShipTransponder",
 		"display": "ShipTransponder (wt.ShipTransponder)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.ShipTransponder.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.ShipTransponder.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.ShipTransponder.crc32map",
+		"script_hash": 984764122
 	},
 	"wt.MoveXenonSlider": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/MoveXenonSlider/main/Mod.manifest",
@@ -57,7 +60,8 @@
 		"name": "MoveXenonSlider",
 		"display": "MoveXenonSlider (wt.MoveXenonSlider)",
 		"changelog_url": "",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.MoveXenonSlider.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.MoveXenonSlider.crc32map",
+		"script_hash": 3837032865
 	},
 	"hev.ModMenu2": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/ModMenu2/main/Mod.manifest",
@@ -72,7 +76,8 @@
 		"name": "ModMenu2",
 		"display": "ModMenu2 (hev.ModMenu2)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.ModMenu2.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.ModMenu2.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.ModMenu2.crc32map",
+		"script_hash": 2602431462
 	},
 	"jcaleb.AftermarketHuds": {
 		"manifest_url": "https://raw.githubusercontent.com/JCalebBR/AftermarketHuds/refs/heads/main/Mod.manifest",
@@ -87,7 +92,8 @@
 		"name": "AftermarketHuds",
 		"display": "AftermarketHuds (jcaleb.AftermarketHuds)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/jcaleb.AftermarketHuds.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/jcaleb.AftermarketHuds.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/jcaleb.AftermarketHuds.crc32map",
+		"script_hash": 221615978
 	},
 	"hev.VelocityPlus": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/VelocityPlus/main/Mod.manifest",
@@ -102,7 +108,8 @@
 		"name": "VelocityPlus",
 		"display": "VelocityPlus (hev.VelocityPlus)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.VelocityPlus.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.VelocityPlus.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.VelocityPlus.crc32map",
+		"script_hash": 2516691312
 	},
 	"wt.RGBLasers": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/RGB-Lasers/refs/heads/main/Mod.manifest",
@@ -117,7 +124,8 @@
 		"name": "RGB-Lasers",
 		"display": "RGB-Lasers (wt.RGBLasers)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.RGBLasers.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.RGBLasers.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.RGBLasers.crc32map",
+		"script_hash": 541598915
 	},
 	"wt.funnel_titan": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/FunnelTitan/main/Mod.manifest",
@@ -132,7 +140,8 @@
 		"name": "FunnelTitan",
 		"display": "FunnelTitan (wt.funnel_titan)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.funnel_titan.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.funnel_titan.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.funnel_titan.crc32map",
+		"script_hash": 1739409694
 	},
 	"hev.FullMineralNames": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/FullMineralNames/refs/heads/main/Mod.manifest",
@@ -147,7 +156,8 @@
 		"name": "FullMineralNames",
 		"display": "FullMineralNames (hev.FullMineralNames)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.FullMineralNames.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.FullMineralNames.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.FullMineralNames.crc32map",
+		"script_hash": 3488347967
 	},
 	"wt.MoarRadars": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/Moar-RADARs/refs/heads/main/Mod.manifest",
@@ -162,7 +172,8 @@
 		"name": "MoarRADARs",
 		"display": "MoarRADARs (wt.MoarRadars)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.MoarRadars.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.MoarRadars.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.MoarRadars.crc32map",
+		"script_hash": 2510386618
 	},
 	"wt.SandevistanAdrenaline": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/SandevistanAdrenaline/main/Mod.manifest",
@@ -177,7 +188,8 @@
 		"name": "SandevistanAdrenaline",
 		"display": "SandevistanAdrenaline (wt.SandevistanAdrenaline)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.SandevistanAdrenaline.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.SandevistanAdrenaline.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.SandevistanAdrenaline.crc32map",
+		"script_hash": 1095241030
 	},
 	"hev.DerelictDelights": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/Abandoned-Technologies/1.0.0/Mod.manifest",
@@ -192,7 +204,8 @@
 		"name": "AbandonedTechnologies",
 		"display": "AbandonedTechnologies (hev.DerelictDelights)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.DerelictDelights.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.DerelictDelights.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.DerelictDelights.crc32map",
+		"script_hash": 1888652602
 	},
 	"hev.MoreMinerals": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/Hevs-More-Minerals/main/Mod.manifest",
@@ -207,7 +220,8 @@
 		"name": "Hevs-More-Minerals",
 		"display": "Hevs-More-Minerals (hev.MoreMinerals)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.MoreMinerals.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.MoreMinerals.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.MoreMinerals.crc32map",
+		"script_hash": 3908271926
 	},
 	"wt.mimic_gun": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/MimicGun/main/Mod.manifest",
@@ -222,7 +236,8 @@
 		"name": "MimicGun",
 		"display": "MimicGun (wt.mimic_gun)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.mimic_gun.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.mimic_gun.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.mimic_gun.crc32map",
+		"script_hash": 4157435026
 	},
 	"hev.FoxyJumpscare": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/1-in-10-000-chance-for-withered-foxy-jumpscare-every-second/main/Mod.manifest",
@@ -237,7 +252,8 @@
 		"name": "1-in-10-000-chance-for-withered-foxy-jumpscare-every-second",
 		"display": "1-in-10-000-chance-for-withered-foxy-jumpscare-every-second (hev.FoxyJumpscare)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.FoxyJumpscare.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.FoxyJumpscare.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.FoxyJumpscare.crc32map",
+		"script_hash": 2600018721
 	},
 	"wt.toggle_drone": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/ToggleDrone/main/Mod.manifest",
@@ -252,7 +268,8 @@
 		"name": "ToggleDrone",
 		"display": "ToggleDrone (wt.toggle_drone)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.toggle_drone.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.toggle_drone.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.toggle_drone.crc32map",
+		"script_hash": 1367082816
 	},
 	"wt.GravityTools": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/GravityTools/refs/heads/main/Mod.manifest",
@@ -267,7 +284,8 @@
 		"name": "GravityTools",
 		"display": "GravityTools (wt.GravityTools)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.GravityTools.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.GravityTools.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.GravityTools.crc32map",
+		"script_hash": 4092846252
 	},
 	"wt.UwUify": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/UwUify/main/Mod.manifest",
@@ -282,7 +300,8 @@
 		"name": "UwUify",
 		"display": "UwUify (wt.UwUify)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.UwUify.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.UwUify.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.UwUify.crc32map",
+		"script_hash": 2691520880
 	},
 	"wt.EMPSynchro": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/EMPSynchro/refs/heads/main/Mod.manifest",
@@ -297,7 +316,8 @@
 		"name": "EMPSynchro",
 		"display": "EMPSynchro (wt.EMPSynchro)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.EMPSynchro.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.EMPSynchro.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.EMPSynchro.crc32map",
+		"script_hash": 90081586
 	},
 	"wt.EIME_M": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/EIME_M/refs/heads/main/Mod.manifest",
@@ -312,7 +332,8 @@
 		"name": "EIME_M",
 		"display": "EIME_M (wt.EIME_M)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.EIME_M.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.EIME_M.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.EIME_M.crc32map",
+		"script_hash": 729257359
 	},
 	"wt.TreasurePlanet-TorpedoBoat": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/TreasurePlanet-TorpedoBoat/refs/heads/main/Mod.manifest",
@@ -327,7 +348,8 @@
 		"name": "TreasurePlanet-TorpedoBoat",
 		"display": "TreasurePlanet-TorpedoBoat (wt.TreasurePlanet-TorpedoBoat)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.TreasurePlanet-TorpedoBoat.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.TreasurePlanet-TorpedoBoat.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.TreasurePlanet-TorpedoBoat.crc32map",
+		"script_hash": 827681836
 	},
 	"hev.LIBRARY.font_pack_1": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib-Language-Font-Pack-1/refs/heads/main/Mod.manifest",
@@ -342,7 +364,8 @@
 		"name": "HevLib.Language.Font.Pack.1",
 		"display": "HevLib.Language.Font.Pack.1 (hev.LIBRARY.font_pack_1)",
 		"changelog_url": "",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.LIBRARY.font_pack_1.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.LIBRARY.font_pack_1.crc32map",
+		"script_hash": 3002416151
 	},
 	"hev.LIBRARY.discord_rpc": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib-Discord-RPC/refs/heads/main/Mod.manifest",
@@ -357,7 +380,8 @@
 		"name": "HevLib.Discord.RPC",
 		"display": "HevLib.Discord.RPC (hev.LIBRARY.discord_rpc)",
 		"changelog_url": "",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.LIBRARY.discord_rpc.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.LIBRARY.discord_rpc.crc32map",
+		"script_hash": 3600095721
 	},
 	"wt.DVHudHueMod": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/DVHudHueMod/main/Mod.manifest",
@@ -372,7 +396,8 @@
 		"name": "DVHudHueMod",
 		"display": "DVHudHueMod (wt.DVHudHueMod)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.DVHudHueMod.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.DVHudHueMod.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.DVHudHueMod.crc32map",
+		"script_hash": 2281367742
 	},
 	"hev.DifficultyTweaker": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/DifficultyTweaker/refs/heads/main/Mod.manifest",
@@ -387,7 +412,8 @@
 		"name": "DifficultyTweaker",
 		"display": "DifficultyTweaker (hev.DifficultyTweaker)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.DifficultyTweaker.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.DifficultyTweaker.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.DifficultyTweaker.crc32map",
+		"script_hash": 3343699011
 	},
 	"wt.AutopilotComfortToggle": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/AutopilotComfortToggle/main/Mod.manifest",
@@ -402,7 +428,8 @@
 		"name": "AutopilotComfortToggle",
 		"display": "AutopilotComfortToggle (wt.AutopilotComfortToggle)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.AutopilotComfortToggle.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.AutopilotComfortToggle.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.AutopilotComfortToggle.crc32map",
+		"script_hash": 4140867256
 	},
 	"wt.RapidSynchro": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/RapidSynchro/refs/heads/main/Mod.manifest",
@@ -417,7 +444,8 @@
 		"name": "RapidSynchro",
 		"display": "RapidSynchro (wt.RapidSynchro)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.RapidSynchro.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.RapidSynchro.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.RapidSynchro.crc32map",
+		"script_hash": 2623256156
 	},
 	"paradoxedge.thrusters": {
 		"manifest_url": "https://raw.githubusercontent.com/Paradox-Edge/P-T_Pack/refs/heads/main/Mod.manifest",
@@ -432,7 +460,8 @@
 		"name": "P-TPack",
 		"display": "P-TPack (paradoxedge.thrusters)",
 		"changelog_url": "",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/paradoxedge.thrusters.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/paradoxedge.thrusters.crc32map",
+		"script_hash": 3059298494
 	},
 	"ophidium.PremiumAutopilots": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/FullMineralNames/refs/heads/main/Mod.manifest",
@@ -447,7 +476,8 @@
 		"name": "FullMineralNames",
 		"display": "FullMineralNames (ophidium.PremiumAutopilots)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/ophidium.PremiumAutopilots.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/ophidium.PremiumAutopilots.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/ophidium.PremiumAutopilots.crc32map",
+		"script_hash": 3488347967
 	},
 	"hev.RockPersist": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/PersistentFracturing/refs/heads/main/Mod.manifest",
@@ -462,7 +492,8 @@
 		"name": "PersistentFracturing",
 		"display": "PersistentFracturing (hev.RockPersist)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.RockPersist.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.RockPersist.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.RockPersist.crc32map",
+		"script_hash": 514102829
 	},
 	"wt.SkinSelector": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/SkinSelector/refs/heads/main/Mod.manifest",
@@ -477,7 +508,8 @@
 		"name": "SkinSelector",
 		"display": "SkinSelector (wt.SkinSelector)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/wt.SkinSelector.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.SkinSelector.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.SkinSelector.crc32map",
+		"script_hash": 1919410421
 	},
 	"hev.ImprobabilityDrive": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/InfiniteImprobabilityDrive/refs/heads/main/Mod.manifest",
@@ -492,7 +524,8 @@
 		"name": "InfiniteImprobabilityDrive",
 		"display": "InfiniteImprobabilityDrive (hev.ImprobabilityDrive)",
 		"changelog_url": "",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.ImprobabilityDrive.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.ImprobabilityDrive.crc32map",
+		"script_hash": 2097534332
 	},
 	"wt.EarthTourism": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/EarthTourism-Delta-V-Mod/main/Mod.manifest",
@@ -507,7 +540,8 @@
 		"name": "EarthTourism",
 		"display": "EarthTourism (wt.EarthTourism)",
 		"changelog_url": "",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.EarthTourism.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/wt.EarthTourism.crc32map",
+		"script_hash": 1500897179
 	},
 	"hev.FastSensors": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/EfficientSensorDisplays/refs/heads/main/Mod.manifest",
@@ -522,7 +556,8 @@
 		"name": "EfficientSensorDisplays",
 		"display": "EfficientSensorDisplays (hev.FastSensors)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.FastSensors.json",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.FastSensors.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.FastSensors.crc32map",
+		"script_hash": 1853674442
 	},
 	"hev.LIBRARY.AchievementIcons": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib-Achievement-Icons/refs/heads/main/Mod.manifest",
@@ -537,6 +572,7 @@
 		"name": "HevLib.Achievement.Icons",
 		"display": "HevLib.Achievement.Icons (hev.LIBRARY.AchievementIcons)",
 		"changelog_url": "",
-		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.LIBRARY.AchievementIcons.crc32map"
+		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.LIBRARY.AchievementIcons.crc32map",
+		"script_hash": 4222663285
 	}
 }
