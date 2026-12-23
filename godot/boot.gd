@@ -486,6 +486,7 @@ class RUNNER:
 			var list : PoolStringArray = download_zip.list_files()
 			var crc32_map : Dictionary = download_zip.get_crc32_map()
 			recursive_delete(crc32_table_dir + mod_id + "/")
+			var scriptful_crc32 : int = 0
 			for fr in list:
 				if grab_changelogs:
 					var this_filename : String = fr.get_file().to_lower()
@@ -495,12 +496,15 @@ class RUNNER:
 						file.close()
 						mod_dict["changelog_url"] = "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/%s.json" % mod_id
 						print("Writing latest changelogs for mod ", mod_id)
-				make_hlz_ref_file(fr, download_zip.read_file(fr), crc32_map[fr], mod_id)
+				var this_crc32 : int = crc32_map[fr]
+				make_hlz_ref_file(fr, download_zip.read_file(fr), this_crc32, mod_id)
+				scriptful_crc32 = (scriptful_crc32 + this_crc32) & 0xFFFFFFFF
 			download_zip.close()
 			file.open(crc32_table_dir + mod_id + ".crc32map",File.WRITE)
 			file.store_buffer(var2bytes(crc32_map))
 			file.close()
 			mod_dict["crc32_map"] = "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/%s.crc32map" % mod_id
+			mod_dict["script_hash"] = scriptful_crc32
 		elif is_image:
 			load_png(file_path)
 		http.queue_free()
@@ -713,7 +717,7 @@ class RUNNER:
 		exiting = true
 		if message:
 			printerr("PROCESS KILLED: ",message)
-			tree.quit(1)
+			tree.call_deferred("quit",1)
 		if get_child_count():
 			print("Unfinished downloads, waiting on ",get_child_count()," files")
 			yield(self,"can_now_exit")
