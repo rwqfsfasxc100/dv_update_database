@@ -2,18 +2,18 @@
 	"hev.IndustriesOfEnceladus": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/Industries-Of-Enceladus-Rewrite/main/Mod.manifest",
 		"major": 2,
-		"minor": 11,
-		"bugfix": 7,
+		"minor": 12,
+		"bugfix": 0,
 		"github_url": "https://github.com/rwqfsfasxc100/Industries-Of-Enceladus-Rewrite",
 		"file_name": "IndustriesOfEnceladusRewrite.zip",
-		"sha256": "4a037e6247c6ad1f1036bd0ba25bf09feb2786705d0beadcc363708d364ac87c",
-		"size": 13839997,
+		"sha256": "424944eb19e0e2572999efe9ee88a465c2974fc8c2a948dc8927a38ead4d1461",
+		"size": 13844502,
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.IndustriesOfEnceladus/IndustriesOfEnceladusRewrite.zip",
 		"name": "IndustriesOfEnceladusRewrite",
 		"display": "IndustriesOfEnceladusRewrite (hev.IndustriesOfEnceladus)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.IndustriesOfEnceladus.json",
 		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.IndustriesOfEnceladus.crc32map",
-		"script_hash": 4178116576
+		"script_hash": 859564516
 	},
 	"hev.LIBRARY": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/HevLib/main/Mod.manifest",
