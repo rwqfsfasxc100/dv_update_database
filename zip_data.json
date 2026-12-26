@@ -147,17 +147,17 @@
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/FullMineralNames/refs/heads/main/Mod.manifest",
 		"major": 1,
 		"minor": 2,
-		"bugfix": 1,
+		"bugfix": 2,
 		"github_url": "https://github.com/rwqfsfasxc100/FullMineralNames",
 		"file_name": "FullMineralNames.zip",
-		"sha256": "833fa426901161b31801545531fab5369c73cf7fba66994fefb20ea1868568e9",
-		"size": 64000,
+		"sha256": "e99df87923f8f7ec39ebaf4449ae5d615c633261df106803206b21f7ff4a2bc7",
+		"size": 80321,
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/hev.FullMineralNames/FullMineralNames.zip",
 		"name": "FullMineralNames",
 		"display": "FullMineralNames (hev.FullMineralNames)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/hev.FullMineralNames.json",
 		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/hev.FullMineralNames.crc32map",
-		"script_hash": 3488347967
+		"script_hash": 3110595929
 	},
 	"wt.MoarRadars": {
 		"manifest_url": "https://raw.githubusercontent.com/1-WT-1/Moar-RADARs/refs/heads/main/Mod.manifest",
@@ -468,16 +468,16 @@
 		"github_url": "https://github.com/rwqfsfasxc100/FullMineralNames",
 		"major": 1,
 		"minor": 2,
-		"bugfix": 1,
+		"bugfix": 2,
 		"file_name": "FullMineralNames.zip",
-		"sha256": "833fa426901161b31801545531fab5369c73cf7fba66994fefb20ea1868568e9",
-		"size": 64000,
+		"sha256": "e99df87923f8f7ec39ebaf4449ae5d615c633261df106803206b21f7ff4a2bc7",
+		"size": 80321,
 		"download_url": "https://github.com/rwqfsfasxc100/dv_update_database/raw/refs/heads/main/zip_store/ophidium.PremiumAutopilots/FullMineralNames.zip",
 		"name": "FullMineralNames",
 		"display": "FullMineralNames (ophidium.PremiumAutopilots)",
 		"changelog_url": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/changelogs/ophidium.PremiumAutopilots.json",
 		"crc32_map": "https://raw.githubusercontent.com/rwqfsfasxc100/dv_update_database/refs/heads/main/crc32_maps/ophidium.PremiumAutopilots.crc32map",
-		"script_hash": 3488347967
+		"script_hash": 3110595929
 	},
 	"hev.RockPersist": {
 		"manifest_url": "https://raw.githubusercontent.com/rwqfsfasxc100/PersistentFracturing/refs/heads/main/Mod.manifest",
